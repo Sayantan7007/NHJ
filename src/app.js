@@ -28,7 +28,7 @@ Object.assign(categoryPhotos,{RG:"category-RG.png",NK:"category-NK.png",CP:"cate
 function renderCollections(){catGrid.innerHTML="";categorySel.innerHTML="";const allOpt=document.createElement("option");allOpt.value="all";allOpt.textContent=allLabel();categorySel.appendChild(allOpt);data.forEach((g,i)=>{const o=document.createElement("option");o.value=g[0];o.textContent=categoryLabel(g[0]);categorySel.appendChild(o);const b=document.createElement("button");b.className="collection-card";b.type="button";const cover=categoryPhotos[g[1]];b.innerHTML='<span class="collection-no">'+String(i+1).padStart(2,"0")+'</span><div class="collection-photo"><img loading="lazy" src="'+img(cover)+'" alt="'+categoryLabel(g[0])+'"></div><div class="collection-copy"><h3>'+categoryLabel(g[0])+'</h3><a href="#catalogue">View designs ↗</a><p>'+g[3]+'</p></div>';b.addEventListener("click",()=>{setCategory(g[0]);document.querySelector("#catalogue").scrollIntoView({behavior:"smooth"});});catGrid.appendChild(b);});categorySel.value=active==="all"?"all":active;}
 let active="all",chosen=null,photoIndex=0;
 const all=products;
-const galleryOverrides={"NHJ-ER-JHM-001":["ER-JHM-001-v1.png","ER-JHM-001-v2.png","ER-JHM-001-v3.png"]};
+const galleryOverrides={"NHJ-ER-JHM-001":["ER-JHM-001-v1.png","ER-JHM-001-v2.png","ER-JHM-001-v3.png"],"NHJ-BR-LDY-001":["BR-LDY-001-v1.png","BR-LDY-001-v2.png","BR-LDY-001-v3.png"]};
 Object.entries(galleryOverrides).forEach(([code,files])=>{const p=products.find(x=>x.code===code);if(p){p.gallery=files;p.cover=files[0];}});
 const nosePin=products.find(p=>p.code==="NHJ-NP-PIN-001");
 if(nosePin)nosePin.purity="18K / 750 gold nose pin. Confirm the hallmark and HUID for the exact article.";
