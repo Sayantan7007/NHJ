@@ -5,3 +5,4 @@
 .hero-image,.story-image,.main-photo{background:#f7f2e8!important;overflow:hidden!important;}
 .hero-image img,.story-image img,#mainImage{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:2%!important;display:block!important;background:#f7f2e8!important;}
 #thumbs:empty{display:none!important;}
+.visit-note{display:none!important;}
