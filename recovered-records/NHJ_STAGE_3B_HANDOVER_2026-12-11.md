@@ -27,3 +27,10 @@ The development branch has been pushed to GitHub and a Vercel Preview has been b
 ## Next work
 
 Complete the 47 remaining design galleries with accurate, non-repeated imagery; finalize private provenance/licence records; complete visual, responsive and accessibility QA; test the live rate service and fallback; then obtain business-owner review before any production release.
+
+
+## Homepage reference update
+
+The top-of-page now mirrors the supplied screenshot's structure and palette: ivory navigation and monogram, dark hero composition with rate card, four trust highlights and six image-led departments. Search, filters, all nine catalogue categories, the design detail modal and enquiry preparation are retained.
+
+Gold displays the Anandabazar Patrika Kolkata 916/22K reference for 11 December 2026: ₹12,325 per gram. Silver displays a separate All India Bullion Kolkata reference of ₹159 per gram. Both are informational references, not shop quotations.
