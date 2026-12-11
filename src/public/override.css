@@ -10,3 +10,40 @@
 .visit-note{display:none!important;}
 /* Hero portrait: fill the frame and keep the model centred. */
 .hero-image img{object-fit:cover!important;object-position:50% 50%!important;padding:0!important;transform:none!important;}
+
+
+/* Bengali and Hindi typography: keep the existing visual system but prevent tight Latin display metrics from overlapping. */
+html[lang="bn"],html[lang="bn"] body{font-family:"Noto Sans Bengali",sans-serif;line-height:1.85}
+html[lang="hi"],html[lang="hi"] body{font-family:"Noto Sans Devanagari",sans-serif;line-height:1.8}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .brand-name b,html[lang="bn"] .owner strong,html[lang="bn"] .designer b,html[lang="bn"] .rate-panel>strong,html[lang="bn"] .other-rates b,html[lang="bn"] .steps article>b,html[lang="bn"] .map-card-body h3,html[lang="bn"] .footer-grid h3,
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .brand-name b,html[lang="hi"] .owner strong,html[lang="hi"] .designer b,html[lang="hi"] .rate-panel>strong,html[lang="hi"] .other-rates b,html[lang="hi"] .steps article>b,html[lang="hi"] .map-card-body h3,html[lang="hi"] .footer-grid h3{font-family:inherit;letter-spacing:0}
+html[lang="bn"] .topline,html[lang="bn"] nav a,html[lang="bn"] .kicker,html[lang="bn"] .btn,html[lang="bn"] .collection-copy a,html[lang="bn"] .product-cat,html[lang="bn"] .product-open,html[lang="bn"] .chip,html[lang="bn"] .code,html[lang="bn"] .map-card-head,html[lang="bn"] .map-card-kicker,html[lang="bn"] .map-card-body a,html[lang="bn"] .map-link,html[lang="bn"] .rate-top>b,html[lang="bn"] .rate-top span,html[lang="bn"] .other-rates small,html[lang="bn"] .footer-grid>div>b,
+html[lang="hi"] .topline,html[lang="hi"] nav a,html[lang="hi"] .kicker,html[lang="hi"] .btn,html[lang="hi"] .collection-copy a,html[lang="hi"] .product-cat,html[lang="hi"] .product-open,html[lang="hi"] .chip,html[lang="hi"] .code,html[lang="hi"] .map-card-head,html[lang="hi"] .map-card-kicker,html[lang="hi"] .map-card-body a,html[lang="hi"] .map-link,html[lang="hi"] .rate-top>b,html[lang="hi"] .rate-top span,html[lang="hi"] .other-rates small,html[lang="hi"] .footer-grid>div>b{text-transform:none;letter-spacing:0}
+html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{font-size:clamp(38px,5.1vw,66px);line-height:1.28;letter-spacing:0}
+html[lang="bn"] .section-head h2,html[lang="bn"] .story h2,html[lang="bn"] .rates h2,html[lang="bn"] .visit h2,html[lang="hi"] .section-head h2,html[lang="hi"] .story h2,html[lang="hi"] .rates h2,html[lang="hi"] .visit h2{font-size:clamp(32px,3.9vw,48px);line-height:1.35;letter-spacing:0}
+html[lang="bn"] .collection-copy h3,html[lang="bn"] .product-info h3,html[lang="bn"] .steps h3,html[lang="bn"] .modal-details h2,html[lang="bn"] form h3,html[lang="hi"] .collection-copy h3,html[lang="hi"] .product-info h3,html[lang="hi"] .steps h3,html[lang="hi"] .modal-details h2,html[lang="hi"] form h3{line-height:1.4;letter-spacing:0}
+html[lang="bn"] .hero-copy>p,html[lang="hi"] .hero-copy>p{line-height:1.95}
+html[lang="bn"] .collection-copy p,html[lang="bn"] .product-info p,html[lang="bn"] .steps p,html[lang="bn"] .process-note,html[lang="bn"] .story-copy p,html[lang="bn"] .rates-grid>div:first-child>p,html[lang="bn"] .rate-note,html[lang="bn"] .visit-copy>p,html[lang="bn"] .footer-grid p,html[lang="bn"] .footer-grid span,html[lang="bn"] .footer-grid a,html[lang="bn"] .modal-details>p,html[lang="bn"] form p,html[lang="hi"] .collection-copy p,html[lang="hi"] .product-info p,html[lang="hi"] .steps p,html[lang="hi"] .process-note,html[lang="hi"] .story-copy p,html[lang="hi"] .rates-grid>div:first-child>p,html[lang="hi"] .rate-note,html[lang="hi"] .visit-copy>p,html[lang="hi"] .footer-grid p,html[lang="hi"] .footer-grid span,html[lang="hi"] .footer-grid a,html[lang="hi"] .modal-details>p,html[lang="hi"] form p{line-height:1.9}
+html[lang="bn"] .brand-name b,html[lang="hi"] .brand-name b{font-size:18px;line-height:1.3}
+html[lang="bn"] .brand-name small,html[lang="hi"] .brand-name small{font-size:9px;line-height:1.4;letter-spacing:0}
+html[lang="bn"] .owner,html[lang="hi"] .owner{flex-wrap:wrap;align-items:flex-start}
+html[lang="bn"] .owner strong,html[lang="hi"] .owner strong{font-size:25px;line-height:1.4}
+html[lang="bn"] .designer,html[lang="hi"] .designer{text-align:left;line-height:1.8}
+html[lang="bn"] .designer b,html[lang="hi"] .designer b{font-size:21px;line-height:1.4}
+html[lang="bn"] .detail-list>div,html[lang="hi"] .detail-list>div{grid-template-columns:minmax(105px,.8fr) 1.2fr;line-height:1.8}
+html[lang="bn"] .hours>div,html[lang="hi"] .hours>div{align-items:flex-start;line-height:1.8}
+html[lang="bn"] .hours span,html[lang="hi"] .hours span{max-width:48%}
+html[lang="bn"] .hours b,html[lang="hi"] .hours b{max-width:52%}
+html[lang="bn"] .map-card-body h3,html[lang="hi"] .map-card-body h3{font-size:clamp(26px,3vw,34px);line-height:1.4}
+@media(max-width:760px){
+html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{font-size:clamp(34px,10vw,48px);line-height:1.35}
+html[lang="bn"] .section-head h2,html[lang="bn"] .story h2,html[lang="bn"] .rates h2,html[lang="bn"] .visit h2,html[lang="hi"] .section-head h2,html[lang="hi"] .story h2,html[lang="hi"] .rates h2,html[lang="hi"] .visit h2{font-size:clamp(29px,8vw,38px);line-height:1.4}
+html[lang="bn"] .topline,html[lang="hi"] .topline{height:auto;min-height:32px;padding:6px 12px;font-size:9px}
+html[lang="bn"] .collection-copy h3,html[lang="hi"] .collection-copy h3{font-size:19px}
+html[lang="bn"] .product-info h3,html[lang="hi"] .product-info h3{font-size:18px}
+html[lang="bn"] .product-info p,html[lang="hi"] .product-info p{font-size:10px;min-height:56px}
+html[lang="bn"] .collection-copy p,html[lang="hi"] .collection-copy p{font-size:10px}
+html[lang="bn"] .product-open,html[lang="hi"] .product-open{font-size:9px;line-height:1.7}
+html[lang="bn"] .modal-box,html[lang="hi"] .modal-box{grid-template-columns:1fr}
+html[lang="bn"] .modal-details h2,html[lang="hi"] .modal-details h2{font-size:30px;line-height:1.4}
+}
