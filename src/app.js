@@ -128,6 +128,11 @@ hi:{
 Object.assign(useI18n.bn,{"Daily wear and traditional occasions":"দৈনন্দিন ব্যবহার ও ঐতিহ্যবাহী অনুষ্ঠান","Weddings and ceremonial wear":"বিয়ে ও আনুষ্ঠানিক সাজ","Weddings and traditional ceremonies":"বিয়ে ও ঐতিহ্যবাহী অনুষ্ঠান","Weddings and ceremonial occasions":"বিয়ে ও আনুষ্ঠানিক অনুষ্ঠান"});
 Object.assign(useI18n.hi,{"Daily wear and traditional occasions":"रोज़मर्रा पहनावा और पारंपरिक अवसर","Weddings and ceremonial wear":"विवाह और औपचारिक पहनावा","Weddings and traditional ceremonies":"विवाह और पारंपरिक समारोह","Weddings and ceremonial occasions":"विवाह और औपचारिक समारोह"});
 const wearerI18n={bn:{"Babies and young children":"শিশু ও ছোটদের জন্য","Women and older children":"মহিলা ও বড় শিশুদের জন্য","Women":"মহিলাদের জন্য","Men":"পুরুষদের জন্য","Women and men":"নারী ও পুরুষের জন্য","Home and gifting":"বাড়ি ও উপহারের জন্য"},hi:{"Babies and young children":"शिशुओं और छोटे बच्चों के लिए","Women and older children":"महिलाओं और बड़े बच्चों के लिए","Women":"महिलाओं के लिए","Men":"पुरुषों के लिए","Women and men":"महिलाओं और पुरुषों के लिए","Home and gifting":"घर और उपहार के लिए"}};
+
+Object.assign(tx.en,{featuredOrder:"Featured order",sortName:"Name A–Z",sortCollection:"Collection"});
+Object.assign(tx.bn,{featuredOrder:"নির্বাচিত ক্রম",sortName:"নাম অনুযায়ী",sortCollection:"বিভাগ অনুযায়ী"});
+Object.assign(tx.hi,{featuredOrder:"चुना हुआ क्रम",sortName:"नाम के अनुसार",sortCollection:"कलेक्शन के अनुसार"});
+
 function currentLang(){return document.querySelector("#language")?.value||"en";}
 function tr(key){const lang=currentLang();return tx[lang]?.[key]??tx.en[key]??key;}
 function categoryDescription(g){return categoryDescriptionI18n[currentLang()]?.[g[0]]||g[3];}
