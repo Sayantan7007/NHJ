@@ -37,8 +37,8 @@ async function invoke(method) {
 
 const fallbackResponse = await invoke('GET');
 assert.equal(fallbackResponse.statusCode, 200);
-assert.equal(fallbackResponse.body.gold916Per10g, 123050);
-assert.equal(fallbackResponse.body.publicationDate, '2026-12-10');
+assert.equal(fallbackResponse.body.gold916Per10g, 123250);
+assert.equal(fallbackResponse.body.publicationDate, '2026-12-11');
 assert.equal(fallbackResponse.body.isFallback, true);
 assert.match(fallbackResponse.body.note, /not a live market feed/i);
 assert.equal(fallbackResponse.headers['cache-control'], 'no-store, max-age=0, must-revalidate');
