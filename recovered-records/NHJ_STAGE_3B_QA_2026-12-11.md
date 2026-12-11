@@ -29,3 +29,10 @@ GitHub branch: \`codex/nhj-development\`
 Stage 3B Preview commit: \`66671fe\`
 
 Production remains on the previous checkpoint until business-owner review is complete.
+
+
+## Homepage visual reference update
+
+The desktop homepage now follows the supplied visual reference: ivory NHJ navigation, dark portrait-led hero, right-side gold/silver reference card, four business/purity highlights, and six image-led department cards. All nine categories and the full enquiry catalogue remain available below the fold. The Bangles & Bracelets card filters both categories.
+
+The ABP Kolkata 916/22K reference is dated 11 December 2026 at ₹12,325 per gram (₹1,23,250 per 10 grams). Silver is displayed separately as an All India Bullion Kolkata reference at ₹159 per gram. Neither is a confirmed store quotation.
