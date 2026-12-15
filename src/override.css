@@ -10,3 +10,63 @@
 .visit-note{display:none!important;}
 /* Hero portrait: fill the frame and keep the model centred. */
 .hero-image img{object-fit:cover!important;object-position:50% 50%!important;padding:0!important;transform:none!important;}
+
+
+/* NHJ: compact customer journey, full-image presentation and accessible theme toggle. */
+.theme-btn{width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(225,197,143,.55);border-radius:50%;background:transparent;color:#fff4df;font-size:18px;line-height:1;display:grid;place-items:center}
+.theme-btn:hover,.theme-btn:focus-visible{background:rgba(225,197,143,.14);outline:2px solid var(--gold2);outline-offset:2px}
+.process{background:#3d1b25!important;color:#fff4e6!important}
+.process-layout{display:grid;grid-template-columns:minmax(220px,.62fr) minmax(0,1.38fr);gap:42px;align-items:start}
+.process-intro h2{font:600 clamp(38px,4vw,54px)/.98 var(--serif);color:#fff4e6;margin:13px 0 16px}
+.process-intro p{max-width:340px;color:#dfd2c7;font-size:13px;line-height:1.8;margin:0}
+.process-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.process-card{min-width:0;min-height:185px;background:rgba(255,248,235,.06);border:1px solid rgba(225,197,143,.3);padding:22px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;transition:transform .22s ease,background .22s ease,border-color .22s ease;animation:nhjProcessIn .55s ease both}
+.process-card:nth-child(2){animation-delay:.06s}.process-card:nth-child(3){animation-delay:.12s}.process-card:nth-child(4){animation-delay:.18s}
+.process-card:hover{transform:translateY(-4px);background:rgba(255,248,235,.1);border-color:var(--gold2)}
+.process-card-icon{width:46px;height:46px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold2)}
+.process-card-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.process-card-number{display:block;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.18em}
+.process-card h3{font:600 24px/1.05 var(--serif);color:#fff4e6;margin:8px 0}
+.process-card p{font-size:11px;line-height:1.7;color:#ded2c5;margin:0;max-width:290px}
+@keyframes nhjProcessIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.rate-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+.rate-meta>span{min-width:0;font-size:10px;color:#e1dbd0}.rate-meta b{overflow-wrap:anywhere}
+.rate-meta a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.rate-note{margin:14px 0 0;font-size:10px!important;line-height:1.65!important;color:var(--muted)!important}
+.story-image img,.hero-image img{object-fit:contain!important;object-position:center!important}
+:root[data-theme="dark"]{color-scheme:dark;--green:#0d1d17;--green2:#142a22;--deep:#09140f;--wine:#a85a62;--wine2:#24141a;--gold:#c5a56b;--gold2:#e4c990;--paper:#19251f;--cream:#111b16;--line:#394940;--muted:#b9bdb5;--shadow:0 18px 48px rgba(0,0,0,.35)}
+:root[data-theme="dark"] body{background:var(--cream);color:#f2eee4}
+:root[data-theme="dark"] .collections,:root[data-theme="dark"] .visit{background:var(--paper)}
+:root[data-theme="dark"] .catalogue,:root[data-theme="dark"] .rates{background:var(--cream)}
+:root[data-theme="dark"] .section-head h2,:root[data-theme="dark"] .rates h2,:root[data-theme="dark"] .visit h2,:root[data-theme="dark"] .collection-copy h3,:root[data-theme="dark"] .product-info h3,:root[data-theme="dark"] .modal-details h2,:root[data-theme="dark"] .detail-list b,:root[data-theme="dark"] form h3{color:#f4eddf}
+:root[data-theme="dark"] .section-head>p,:root[data-theme="dark"] .collection-copy p,:root[data-theme="dark"] .product-info p,:root[data-theme="dark"] .product-code,:root[data-theme="dark"] .modal-details>p,:root[data-theme="dark"] .detail-list span,:root[data-theme="dark"] .visit-copy>p{color:var(--muted)}
+:root[data-theme="dark"] .collection-card,:root[data-theme="dark"] .product{background:#1a2922;border-color:var(--line)}
+:root[data-theme="dark"] .collection-copy a,:root[data-theme="dark"] .product-cat,:root[data-theme="dark"] .product-code strong{color:var(--gold2)}
+:root[data-theme="dark"] .product-open{background:#1a2922;color:var(--gold2);border-color:var(--line)}
+:root[data-theme="dark"] .product-open:hover{background:#24362d}
+:root[data-theme="dark"] .toolbar input,:root[data-theme="dark"] .toolbar select,:root[data-theme="dark"] .form-grid input,:root[data-theme="dark"] .form-grid textarea{background:#13221b;color:#f3efe5;border-color:var(--line)}
+:root[data-theme="dark"] .chip{background:#1a2922;color:#e7dfd2;border-color:var(--line)}
+:root[data-theme="dark"] .chip.active,:root[data-theme="dark"] .chip:hover{background:#294238;color:#fff;border-color:var(--gold)}
+:root[data-theme="dark"] .hours,:root[data-theme="dark"] .hours>div{border-color:var(--line)}
+:root[data-theme="dark"] .hours b{color:#e5d7b7}
+:root[data-theme="dark"] .modal-box{background:var(--paper)}
+:root[data-theme="dark"] .modal-photos{background:#14231c}
+:root[data-theme="dark"] .main-photo,:root[data-theme="dark"] .thumb{background:#1d2b24;border-color:var(--line)}
+:root[data-theme="dark"] .close{background:#1b2a23;color:#f3ead9;border-color:var(--line)}
+:root[data-theme="dark"] .detail-list,:root[data-theme="dark"] .detail-list>div,:root[data-theme="dark"] form{border-color:var(--line)}
+:root[data-theme="dark"] #statusMessage{color:#d8c18e}
+:root[data-theme="dark"] .empty{background:#1a2922;color:var(--muted)}
+:root[data-theme="dark"] .map.map-card{border-color:var(--line)}
+:root[data-theme="dark"] .rate-panel{background:#0c1d16}
+:root[data-theme="dark"] .rate-note{color:var(--muted)!important}
+:root[data-theme="dark"] .story{background:#0e271e}
+:root[data-theme="dark"] footer{background:#08120e}
+@media(max-width:760px){.theme-btn{width:34px;height:34px;flex-basis:34px;font-size:16px}.process-layout{grid-template-columns:1fr;gap:24px}.process-cards{grid-template-columns:1fr}.process-card{min-height:0;padding:18px}.rate-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.process-card{animation:none!important}}
+
+/* Dynamic silver reference and compact rate panel. */
+.silver-rate-reference{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:13px 0 0;border-top:1px solid rgba(225,197,143,.3)}
+.silver-rate-reference small{font-size:10px;color:#d9d2c5;letter-spacing:.05em}
+.silver-rate-reference b{font:600 22px/1.1 var(--serif);color:var(--gold2);text-align:right}
+:root[data-theme="dark"] .silver-rate-reference{border-color:var(--line)}
+:root[data-theme="dark"] .silver-rate-reference small{color:var(--muted)}
