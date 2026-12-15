@@ -44,6 +44,9 @@ if(boutiRings){boutiRings.cover=boutiRingImages[0];boutiRings.gallery=[...boutiR
 const gentsRingImages=["RG-GNT-001.jpg","RG-GNT-002.jpg","RG-GNT-003.jpg","RG-GNT-004.jpg","RG-GNT-005.jpg"];
 const gentsRings=products.find(p=>p.code==="NHJ-RG-GNT-001");
 if(gentsRings){gentsRings.cover=gentsRingImages[0];gentsRings.gallery=[...gentsRingImages];}
+const churImages=["BG-CHR-001.jpg","BG-CHR-002.jpg","BG-CHR-003.jpg","BG-CHR-004.jpg","BG-CHR-005.jpg"];
+const chur=products.find(p=>p.code==="NHJ-BG-CHR-001");
+if(chur){chur.cover=churImages[0];chur.gallery=[...churImages];}
 const bautiImages=["BG-BAU-001.jpg","BG-BAU-002.jpg","BG-BAU-003.jpg","BG-BAU-004.jpg","BG-BAU-005.jpg"];
 const bauti=products.find(p=>p.code==="NHJ-BG-BAU-001");
 if(bauti){bauti.cover=bautiImages[0];bauti.gallery=[...bautiImages];}
