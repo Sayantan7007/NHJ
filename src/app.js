@@ -71,6 +71,9 @@ if(dingDull){dingDull.cover=dingDullImages[0];dingDull.gallery=[...dingDullImage
 const pipeEarringImages=["ER-PIP-001.jpg","ER-PIP-002.jpg","ER-PIP-003.jpg","ER-PIP-004.jpg","ER-PIP-005.jpg"];
 const pipeEarrings=products.find(p=>p.code==="NHJ-ER-PIP-001");
 if(pipeEarrings){pipeEarrings.cover=pipeEarringImages[0];pipeEarrings.gallery=[...pipeEarringImages];}
+const solidHoopImages=["ER-HOP-001.jpg","ER-HOP-002.jpg","ER-HOP-003.jpg","ER-HOP-004.jpg","ER-HOP-005.jpg"];
+const solidHoops=products.find(p=>p.code==="NHJ-ER-HOP-001");
+if(solidHoops){solidHoops.cover=solidHoopImages[0];solidHoops.gallery=[...solidHoopImages];}
 const silverGentsBraceletImages=["SA-GBR-001.jpg","SA-GBR-002.jpg","SA-GBR-003.jpg","SA-GBR-004.jpg","SA-GBR-005.jpg"];
 const silverGentsBracelet=products.find(p=>p.code==="NHJ-SA-GBR-001");
 if(silverGentsBracelet){silverGentsBracelet.cover=silverGentsBraceletImages[0];silverGentsBracelet.gallery=[...silverGentsBraceletImages];}
