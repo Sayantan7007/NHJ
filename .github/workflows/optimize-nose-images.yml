@@ -1,0 +1,61 @@
+name: Optimize nose jewellery catalogue covers
+
+on:
+  push:
+    branches:
+      - codex/nhj-stage3-product-media
+    paths:
+      - .github/workflows/optimize-nose-images.yml
+      - src/public/images/catalog/corrected-NP-*.png
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: codex/nhj-stage3-product-media
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create optimized WebP covers
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          root = Path("src/public/images/catalog")
+          mapping = {
+              "corrected-NP-PIN.png": "NP-PIN-001.webp",
+              "corrected-NP-916.png": "NP-916-001.webp",
+              "corrected-NP-NTH.png": "NP-NTH-001.webp",
+              "corrected-NP-STD.png": "NP-STD-001.webp",
+          }
+          for source, destination in mapping.items():
+              src = root / source
+              dst = root / destination
+              if not src.exists():
+                  raise FileNotFoundError(src)
+              with Image.open(src) as image:
+                  image.convert("RGB").save(dst, "WEBP", quality=88, method=6)
+              print(f"{source} -> {destination}: {dst.stat().st_size:,} bytes")
+          PY
+
+      - name: Commit optimized covers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/public/images/catalog/NP-PIN-001.webp src/public/images/catalog/NP-916-001.webp src/public/images/catalog/NP-NTH-001.webp src/public/images/catalog/NP-STD-001.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Optimize nose jewellery primary catalogue images"
+            git push origin HEAD:codex/nhj-stage3-product-media
+          fi
