@@ -1,0 +1,57 @@
+name: Extract waist ornament reference images
+
+on:
+  push:
+    branches:
+      - codex/nhj-stage3-product-media
+    paths:
+      - .github/workflows/extract-waist-ornament-references.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: codex/nhj-stage3-product-media
+          persist-credentials: true
+
+      - name: Extract separate product panels
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          source = Path("recovered-records/source-sheets/sheet-13.webp")
+          target = Path("src/public/images/catalog")
+          with Image.open(source) as original:
+              image = original.convert("RGB")
+              width, height = image.size
+              gutter = max(6, round(min(width, height) * 0.008))
+              left = (0, 0, width // 2 - gutter, height // 2 - gutter)
+              right = (width // 2 + gutter, 0, width, height // 2 - gutter)
+              lower_left = (0, height // 2 + gutter, width // 2 - gutter, height)
+              panels = {
+                  "TO-WST-003.webp": left,
+                  "TO-WST-004.webp": right,
+                  "TO-WST-005.webp": lower_left,
+              }
+              for filename, bounds in panels.items():
+                  image.crop(bounds).save(target / filename, "WEBP", quality=88, method=6)
+                  print(filename, (target / filename).stat().st_size, "bytes")
+          PY
+
+      - name: Commit extracted references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/public/images/catalog/TO-WST-003.webp src/public/images/catalog/TO-WST-004.webp src/public/images/catalog/TO-WST-005.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract distinct waist ornament reference designs"
+            git push origin HEAD:codex/nhj-stage3-product-media
+          fi
