@@ -35,6 +35,9 @@ Object.entries(galleryOverrides).forEach(([code,files])=>{const p=products.find(
 const silverIdolImages=["SA-IDL-001.jpg","SA-IDL-002.jpg","SA-IDL-003.jpg","SA-IDL-004.jpg","SA-IDL-005.jpg"];
 const silverIdols=products.find(p=>p.code==="NHJ-SA-IDL-001");
 if(silverIdols){silverIdols.cover=silverIdolImages[0];silverIdols.gallery=[...silverIdolImages];}
+const boutiRingImages=["RG-BTG-001.jpg","RG-BTG-002.jpg","RG-BTG-003.jpg","RG-BTG-004.jpg","RG-BTG-005.jpg"];
+const boutiRings=products.find(p=>p.code==="NHJ-RG-BTG-001");
+if(boutiRings){boutiRings.cover=boutiRingImages[0];boutiRings.gallery=[...boutiRingImages];}
 const gentsRingImages=["RG-GNT-001.jpg","RG-GNT-002.jpg","RG-GNT-003.jpg","RG-GNT-004.jpg","RG-GNT-005.jpg"];
 const gentsRings=products.find(p=>p.code==="NHJ-RG-GNT-001");
 if(gentsRings){gentsRings.cover=gentsRingImages[0];gentsRings.gallery=[...gentsRingImages];}
