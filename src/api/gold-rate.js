@@ -1,9 +1,10 @@
-const SOURCE_URL="https://bhavflow.com/data/bhavflow-daily-rates.json";
+const SOURCE_URL="https://bhavflow.com/open-data/bhavflow-daily-rates.json";
 const SOURCE_PAGE="https://bhavflow.com/data/";
 function rowsFrom(payload){
  if(Array.isArray(payload))return payload;
- for(const key of ["rows","data","rates","daily_rates","results"]){if(Array.isArray(payload?.[key]))return payload[key];}
+ for(const key of ["rows","data","rates","daily_rates","results","dailyRates"]){if(Array.isArray(payload?.[key]))return payload[key];if(Array.isArray(payload?.[key]?.rows))return payload[key].rows;}
  if(payload&&typeof payload==="object"&&payload.date)return[payload];
+ if(payload&&typeof payload==="object"){const values=Object.values(payload);const rows=values.filter(value=>value&&typeof value==="object"&&value.date&&(value.gold22_inr_per_10g!==undefined));if(rows.length)return rows;}
  return[];
 }
 function istDate(value){
