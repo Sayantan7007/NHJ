@@ -70,3 +70,18 @@
 .silver-rate-reference b{font:600 22px/1.1 var(--serif);color:var(--gold2);text-align:right}
 :root[data-theme="dark"] .silver-rate-reference{border-color:var(--line)}
 :root[data-theme="dark"] .silver-rate-reference small{color:var(--muted)}
+
+/* NHJ gallery controls: keep all five distinct choices visible together. */
+#thumbs.thumbs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;margin-top:12px!important}
+#thumbs .thumb{width:100%!important;min-width:0!important;height:78px!important;box-sizing:border-box!important;padding:4px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#f7f2e8!important}
+#thumbs .thumb img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;display:block!important}
+#thumbs .thumb.active{border:2px solid var(--gold)!important}
+.gallery-counter{margin:8px 0 0;text-align:center;font-size:10px;line-height:1.4;letter-spacing:.08em;color:var(--muted)}
+.topline{height:auto!important;min-height:34px;flex-wrap:wrap;gap:6px 12px;padding:7px 14px;text-align:center;line-height:1.4;letter-spacing:.06em;font-size:9px}
+.topline span{min-width:0}
+@media(max-width:760px){
+ .topline{font-size:8px;gap:5px 7px;padding:6px 9px}
+ #thumbs.thumbs{gap:5px!important;margin-top:9px!important}
+ #thumbs .thumb{height:56px!important;padding:3px!important}
+ .gallery-counter{font-size:9px}
+}
