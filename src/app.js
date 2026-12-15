@@ -40,7 +40,8 @@ const additionalGalleryOverrides={
  "NHJ-SA-CHN-001":["SA-CHN-001.webp","SA-CHN-002.jpg","SA-CHN-003.jpg","SA-CHN-004.jpg","SA-CHN-005.jpg"],
  "NHJ-SA-HBL-001":["SA-HBL-001.webp","SA-HBL-002.jpg","SA-HBL-003.jpg","SA-HBL-004.jpg","SA-HBL-005.jpg"],
  "NHJ-SA-LBR-001":["SA-LBR-001.webp","SA-LBR-002.jpg","SA-LBR-003.jpg","SA-LBR-004.jpg","SA-LBR-005.jpg"],
- "NHJ-SA-ANK-001":["SA-ANK-001.webp","SA-ANK-002.jpg","SA-ANK-003.jpg","SA-ANK-004.jpg","SA-ANK-005.jpg"]
+ "NHJ-SA-ANK-001":["SA-ANK-001.webp","SA-ANK-002.jpg","SA-ANK-003.jpg","SA-ANK-004.jpg","SA-ANK-005.jpg"],
+ "NHJ-TO-WST-001":["corrected-TO-WST.png","TO-WST-001.webp"]
 };
 Object.entries(additionalGalleryOverrides).forEach(([code,files])=>{const product=products.find(item=>item.code===code);if(product){product.gallery=[...files];product.cover=files[0];}});
 const nosePin=products.find(product=>product.code==="NHJ-NP-PIN-001");
