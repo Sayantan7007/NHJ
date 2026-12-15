@@ -80,6 +80,9 @@ if(dingDull){dingDull.cover=dingDullImages[0];dingDull.gallery=[...dingDullImage
 const pipeEarringImages=["ER-PIP-001.jpg","ER-PIP-002.jpg","ER-PIP-003.jpg","ER-PIP-004.jpg","ER-PIP-005.jpg"];
 const pipeEarrings=products.find(p=>p.code==="NHJ-ER-PIP-001");
 if(pipeEarrings){pipeEarrings.cover=pipeEarringImages[0];pipeEarrings.gallery=[...pipeEarringImages];}
+const sitaharImages=["NK-SIT-001.jpg","NK-SIT-002.jpg","NK-SIT-003.jpg","NK-SIT-004.jpg","NK-SIT-005.jpg"];
+const sitahar=products.find(p=>p.code==="NHJ-NK-SIT-001");
+if(sitahar){sitahar.cover=sitaharImages[0];sitahar.gallery=[...sitaharImages];}
 const earChainImages=["ER-ECH-001.jpg","ER-ECH-002.jpg","ER-ECH-003.jpg","ER-ECH-004.jpg","ER-ECH-005.jpg"];
 const earChains=products.find(p=>p.code==="NHJ-ER-ECH-001");
 if(earChains){earChains.cover=earChainImages[0];earChains.gallery=[...earChainImages];}
