@@ -179,6 +179,9 @@ if(goldNupur){goldNupur.cover=goldNupurImages[0];goldNupur.gallery=[...goldNupur
 const goldToeRingImages=["TO-BCH-001.jpg","TO-BCH-002.jpg","TO-BCH-003.jpg","TO-BCH-004.jpg","TO-BCH-005.jpg"];
 const goldToeRings=products.find(p=>p.code==="NHJ-TO-BCH-001");
 if(goldToeRings){goldToeRings.cover=goldToeRingImages[0];goldToeRings.gallery=[...goldToeRingImages];}
+const bautiImages=["BG-BAU-001.jpg","BG-BAU-002.jpg","BG-BAU-003.jpg","BG-BAU-004.jpg","BG-BAU-005.jpg"];
+const bauti=products.find(p=>p.code==="NHJ-BG-BAU-001");
+if(bauti){bauti.cover=bautiImages[0];bauti.gallery=[...bautiImages];}
 const nosePin=products.find(p=>p.code==="NHJ-NP-PIN-001");
 if(nosePin)nosePin.purity="18K / 750 gold nose pin. Confirm the hallmark and HUID for the exact article.";
 Object.assign(tx.en,{designText:"Search by name or browse the collections. Open any design for its reference image, details and enquiry information.",step1Title:"Sourcing review",step1:"The selected article and its material specifications are reviewed before any design or quotation is confirmed."});
