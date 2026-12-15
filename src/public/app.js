@@ -202,10 +202,10 @@ async function rate(){
   if(!response.ok||data.status!=="latest_published"||data.source!=="Bhavflow"||!Number.isFinite(Number(data.gold916Per10g))||!/^\d{4}-\d{2}-\d{2}$/.test(String(data.publicationDate||"")))throw new Error("Rate not verified");
   value.textContent="₹"+Number(data.gold916Per10g).toLocaleString(locale);
   if(status)status.textContent=tr("rateLastPublished");
-  if(rateDate)rateDate.textContent=new Date(data.publicationDate+"T00:00:00+05:30").toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
+  if(rateDate)rateDate.textContent=new Date(data.publicationDate+"T00:00:00+05:30").toLocaleString(locale,{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"});
   if(checked)checked.textContent=new Date(data.checkedAt).toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
   if(place)place.textContent=tr("ratePlace");
-  if(source){const link=document.createElement("a");link.href="https://bhavflow.com/data/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Bhavflow · CC BY 4.0 ↗";source.replaceChildren(link);}
+  if(source){const link=document.createElement("a");link.href="https://bhavflow.com/data/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Bhavflow (bhavflow.com) · India rates · CC BY 4.0 ↗";source.replaceChildren(link);}
  }catch{
   if(value)value.textContent=tr("ratePleaseEnquire");if(status)status.textContent=tr("rateNotVerified");
   if(rateDate)rateDate.textContent=tr("notAvailable");if(checked)checked.textContent=tr("notAvailable");
