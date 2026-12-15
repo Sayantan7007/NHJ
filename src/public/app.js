@@ -33,10 +33,10 @@ Object.entries(galleryOverrides).forEach(([code,files])=>{const product=products
 const correctedCovers={"NHJ-CP-CHN-001":"corrected-CP-CHN.png","NHJ-CP-PLN-001":"corrected-CP-PLN.png","NHJ-CP-FLR-001":"corrected-CP-FLR.png","NHJ-CP-TRD-001":"corrected-CP-TRD.png","NHJ-NP-PIN-001":"corrected-NP-PIN.png","NHJ-NP-916-001":"corrected-NP-916.png","NHJ-NP-NTH-001":"corrected-NP-NTH.png","NHJ-NP-STD-001":"corrected-NP-STD.png","NHJ-RG-BBY-001":"corrected-RG-BBY.png","NHJ-RG-GNT-001":"corrected-RG-GNT.png","NHJ-TO-BCH-001":"corrected-TO-BCH.png","NHJ-TO-WST-001":"corrected-TO-WST.png","NHJ-TO-TIK-001":"corrected-TO-TIK.png","NHJ-TO-SIT-001":"corrected-TO-SIT.png","NHJ-TO-NTH-001":"corrected-TO-NTH.png","NHJ-TO-NUP-001":"corrected-TO-NUP.png","NHJ-RG-BTG-001":"corrected-RG-BTG.png","NHJ-RG-LDY-001":"corrected-RG-LDY.png","NHJ-NK-SIT-001":"corrected-NK-SIT.png","NHJ-NK-CHK-001":"corrected-NK-CHK.png","NHJ-NK-RNH-001":"corrected-NK-RNH.png","NHJ-NK-TRD-001":"corrected-NK-TRD.png","NHJ-NK-LAY-001":"corrected-NK-LAY.png","NHJ-BG-RUL-001":"corrected-BG-RUL.png","NHJ-BG-BAL-001":"corrected-BG-BAL.png","NHJ-BG-NOA-001":"BG-NOA-001.webp","NHJ-BG-SHK-001":"BG-SHK-001.webp","NHJ-BG-POL-001":"BG-POL-001.webp","NHJ-BG-LOH-001":"BG-LOH-001.webp","NHJ-BG-BAU-001":"corrected-BG-BAU.png","NHJ-BG-CHR-001":"corrected-BG-CHR.png","NHJ-BR-GNT-001":"corrected-BR-GNT.png","NHJ-BR-GBL-001":"corrected-BR-GBL.png","NHJ-BR-TRD-001":"corrected-BR-TRD.png"};
 Object.entries(correctedCovers).forEach(([code,file])=>{const product=products.find(item=>item.code===code);if(product&&!galleryOverrides[code]){product.gallery=[file];product.cover=file;}});
 const additionalGalleryOverrides={
- "NHJ-NP-PIN-001":["corrected-NP-PIN.png","NP-PIN-002.jpg","NP-PIN-003.jpg","NP-PIN-004.jpg","NP-PIN-005.jpg"],
- "NHJ-NP-916-001":["corrected-NP-916.png","NP-916-002.jpg","NP-916-003.jpg","NP-916-004.jpg","NP-916-005.jpg"],
- "NHJ-NP-NTH-001":["corrected-NP-NTH.png","NP-NTH-002.jpg","NP-NTH-003.jpg","NP-NTH-004.jpg","NP-NTH-005.jpg"],
- "NHJ-NP-STD-001":["corrected-NP-STD.png","NP-STD-002.jpg","NP-STD-003.jpg","NP-STD-004.jpg","NP-STD-005.jpg"],
+ "NHJ-NP-PIN-001":["NP-PIN-001.webp","NP-PIN-002.jpg","NP-PIN-003.jpg","NP-PIN-004.jpg","NP-PIN-005.jpg"],
+ "NHJ-NP-916-001":["NP-916-001.webp","NP-916-002.jpg","NP-916-003.jpg","NP-916-004.jpg","NP-916-005.jpg"],
+ "NHJ-NP-NTH-001":["NP-NTH-001.webp","NP-NTH-002.jpg","NP-NTH-003.jpg","NP-NTH-004.jpg","NP-NTH-005.jpg"],
+ "NHJ-NP-STD-001":["NP-STD-001.webp","NP-STD-002.jpg","NP-STD-003.jpg","NP-STD-004.jpg","NP-STD-005.jpg"],
  "NHJ-SA-CHN-001":["SA-CHN-001.webp","SA-CHN-002.jpg","SA-CHN-003.jpg","SA-CHN-004.jpg","SA-CHN-005.jpg"],
  "NHJ-SA-HBL-001":["SA-HBL-001.webp","SA-HBL-002.jpg","SA-HBL-003.jpg","SA-HBL-004.jpg","SA-HBL-005.jpg"],
  "NHJ-SA-LBR-001":["SA-LBR-001.webp","SA-LBR-002.jpg","SA-LBR-003.jpg","SA-LBR-004.jpg","SA-LBR-005.jpg"],
