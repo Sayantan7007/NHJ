@@ -63,3 +63,10 @@
 :root[data-theme="dark"] footer{background:#08120e}
 @media(max-width:760px){.theme-btn{width:34px;height:34px;flex-basis:34px;font-size:16px}.process-layout{grid-template-columns:1fr;gap:24px}.process-cards{grid-template-columns:1fr}.process-card{min-height:0;padding:18px}.rate-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.process-card{animation:none!important}}
+
+/* Dynamic silver reference and compact rate panel. */
+.silver-rate-reference{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:13px 0 0;border-top:1px solid rgba(225,197,143,.3)}
+.silver-rate-reference small{font-size:10px;color:#d9d2c5;letter-spacing:.05em}
+.silver-rate-reference b{font:600 22px/1.1 var(--serif);color:var(--gold2);text-align:right}
+:root[data-theme="dark"] .silver-rate-reference{border-color:var(--line)}
+:root[data-theme="dark"] .silver-rate-reference small{color:var(--muted)}
