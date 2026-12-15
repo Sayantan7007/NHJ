@@ -1,11 +1,16 @@
 const SOURCE_URL="https://bhavflow.com/open-data/bhavflow-daily-rates.json";
 const SOURCE_PAGE="https://bhavflow.com/data/";
 function rowsFrom(payload){
- if(Array.isArray(payload))return payload;
- for(const key of ["rows","data","rates","daily_rates","results","dailyRates"]){if(Array.isArray(payload?.[key]))return payload[key];if(Array.isArray(payload?.[key]?.rows))return payload[key].rows;}
- if(payload&&typeof payload==="object"&&payload.date)return[payload];
- if(payload&&typeof payload==="object"){const values=Object.values(payload);const rows=values.filter(value=>value&&typeof value==="object"&&value.date&&(value.gold22_inr_per_10g!==undefined));if(rows.length)return rows;}
- return[];
+ const found=[],seen=new Set(),stack=[payload];
+ while(stack.length){
+  const value=stack.pop();
+  if(!value||typeof value!=="object"||seen.has(value))continue;
+  seen.add(value);
+  if(Array.isArray(value)){for(const item of value)stack.push(item);continue;}
+  if(value.date!==undefined&&value.gold22_inr_per_10g!==undefined)found.push(value);
+  for(const child of Object.values(value))if(child&&typeof child==="object")stack.push(child);
+ }
+ return found;
 }
 function istDate(value){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(value);
@@ -25,7 +30,7 @@ export default async function handler(req,res){
   valid.sort((a,b)=>b.date.localeCompare(a.date));
   const latest=valid[0];
   if(!latest)throw new Error("No recorded 22K rate is available.");
-  return res.status(200).json({status:"latest_published",source:"Bhavflow",sourceUrl:SOURCE_PAGE,license:"CC BY 4.0",publishedFor:"India indicative benchmark",purity:"916 / 22K",gold916Per10g:latest.rate,currency:"INR",unit:"per 10 grams",publicationDate:latest.date,basis:latest.basis,checkedAt:new Date().toISOString()});
+  return res.status(200).json({status:"latest_published",source:"Bhavflow",sourceUrl:SOURCE_PAGE,license:"CC BY 4.0",publishedFor:"India indicative benchmark",purity:"916 / 22K",gold916Per10g:latest.rate,silver999PerKg:Number.isFinite(latest.silver)?latest.silver:null,currency:"INR",unit:"per 10 grams",publicationDate:latest.date,basis:latest.basis,checkedAt:new Date().toISOString()});
  }catch(error){
   return res.status(503).json({status:"unavailable",source:"Bhavflow",message:"The latest recorded rate could not be verified. Please enquire at the store."});
  }
