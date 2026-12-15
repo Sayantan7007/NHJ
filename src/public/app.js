@@ -194,21 +194,29 @@ if(themeToggle)themeToggle.addEventListener("click",()=>setTheme(document.docume
 document.querySelector("#year").textContent=new Date().getFullYear();applyLanguage("en");
 async function rate(){
  const lang=currentLang(),locale=lang==="bn"?"bn-IN":lang==="hi"?"hi-IN":"en-IN";
- const status=document.querySelector("#rateStatus"),value=document.querySelector("#rateValue"),rateDate=document.querySelector("#rateDate"),checked=document.querySelector("#rateChecked"),place=document.querySelector("#ratePlace"),source=document.querySelector("#rateSource");
- if(status)status.textContent=tr("rateChecking");if(value)value.textContent=tr("ratePleaseEnquire");
+ const status=document.querySelector("#rateStatus"),value=document.querySelector("#rateValue"),rateDate=document.querySelector("#rateDate"),checked=document.querySelector("#rateChecked"),place=document.querySelector("#ratePlace"),source=document.querySelector("#rateSource"),silver=document.querySelector("#silverRateValue");
+ if(status)status.textContent=tr("rateChecking");
+ if(value)value.textContent=tr("ratePleaseEnquire");
+ if(silver)silver.textContent=tr("ratePleaseEnquire");
  try{
   const response=await fetch("/api/gold-rate",{cache:"no-store",headers:{Accept:"application/json"}});
   const data=await response.json();
-  if(!response.ok||data.status!=="latest_published"||data.source!=="Bhavflow"||!Number.isFinite(Number(data.gold916Per10g))||!/^\d{4}-\d{2}-\d{2}$/.test(String(data.publicationDate||"")))throw new Error("Rate not verified");
-  value.textContent="₹"+Number(data.gold916Per10g).toLocaleString(locale);
+  if(!response.ok||data.status!=="latest_published"||data.source!=="Bhavflow"||!Number.isFinite(Number(data.gold916Per10g))||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(data.publicationDate||"")))throw new Error("Rate not verified");
+  if(value)value.textContent="₹"+Number(data.gold916Per10g).toLocaleString(locale);
   if(status)status.textContent=tr("rateLastPublished");
   if(rateDate)rateDate.textContent=new Date(data.publicationDate+"T00:00:00+05:30").toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
   if(checked)checked.textContent=new Date(data.checkedAt).toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
   if(place)place.textContent=tr("ratePlace");
   if(source){const link=document.createElement("a");link.href="https://bhavflow.com/data/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Bhavflow (bhavflow.com) · India rates · CC BY 4.0 ↗";source.replaceChildren(link);}
+  if(silver&&Number.isFinite(Number(data.silver999PerKg))&&Number(data.silver999PerKg)>0)silver.textContent="₹"+Number(data.silver999PerKg).toLocaleString(locale)+" / kg";
+  else if(silver)silver.textContent=tr("notAvailable");
  }catch{
-  if(value)value.textContent=tr("ratePleaseEnquire");if(status)status.textContent=tr("rateNotVerified");
-  if(rateDate)rateDate.textContent=tr("notAvailable");if(checked)checked.textContent=tr("notAvailable");
-  if(place)place.textContent=tr("ratePlace");if(source)source.textContent=tr("notAvailable");
+  if(value)value.textContent=tr("ratePleaseEnquire");
+  if(status)status.textContent=tr("rateNotVerified");
+  if(rateDate)rateDate.textContent=tr("notAvailable");
+  if(checked)checked.textContent=tr("notAvailable");
+  if(place)place.textContent=tr("ratePlace");
+  if(source)source.textContent=tr("notAvailable");
+  if(silver)silver.textContent=tr("notAvailable");
  }
 }
