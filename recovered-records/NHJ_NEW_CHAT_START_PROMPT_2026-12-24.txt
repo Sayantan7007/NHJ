@@ -1,0 +1,33 @@
+Continue the NHJ website project. Read recovered-records/NHJ_FINAL_HANDOVER_2026-12-24.md first; it is the current source of truth and supersedes older handovers.
+
+Repository: https://github.com/Sayantan7007/NHJ
+Active branch: codex/nhj-rings-gallery-hours-fix
+Current code checkpoint before the handover-doc commit: 04c3a3ef0a33c1a43356ed333f5aa5c7b02338a4
+Production: https://nabarupe-hazra-jewellers.vercel.app/
+
+Do not start over. Do not use stale codex/nhj-development. Do not merge main or deploy/promote production unless I explicitly approve it. Work on the active development branch and create a fresh Preview before claiming anything is deployed.
+
+Immediate work:
+1. Create a fresh Vercel Preview from the current branch and verify it.
+2. The Our Story terracotta still-life image file was pixel-corrupted. It has been removed from the homepage and the section is temporarily text-only. Do not reuse the corrupt image, old workshop photo or unrelated model photo. Restore the original clean terracotta image only when a clean original file is available.
+3. Verify the Anandabazar Patrika Kolkata 916/22K gold-rate endpoint on Preview. It parses Bengali numerals and has a last-verified fallback of ₹118,950 dated 24 Dec 2026. This is static, not persistent storage. Test actual ABP fetch/parser and preserve the true publication date when fallback is used.
+4. Verify fixed NHJ silver reference ₹2,000 per 10 grams.
+5. Verify hours: Saturday–Thursday 9:30 AM–1:30 PM and 3:30 PM–8:00 PM; Friday closed all day; afternoon break 1:30 PM–3:30 PM.
+6. Verify all 52 catalogue references and five mapped images each (260 slots). Static mapping says all files exist; now check HTTP responses and visually inspect actual image quality, product/material match, duplicates and cropping.
+7. Test English/Bengali/Hindi, light/dark theme, mobile/tablet/desktop, navigation, links, forms, galleries, console errors and accessibility.
+8. The public copies of image-sources.html, catalogue-audit.html and NHJ_PROGRESS_INDEX.html were removed. Check for any other internal-only pages exposed from src/public.
+9. Treat enquiry backend and admin database/auth as unverified until independently tested. Do not invent success.
+10. Update handover and start prompt after each major stage.
+
+Business rules:
+- General gold 22K/916.
+- Nose pins only 18K/750.
+- Silver is separate; fixed shop reference ₹2,000/10g.
+- No inventory/stock claims, product weights/prices, checkout/payment, delivery promises or unsupported availability.
+- Phone number remains hidden.
+- No public photo credits/source pages/provider names or third-party image hotlinks.
+- Premium Bengal Heritage, Modern Craft; no generic AI template.
+- Keep Shakha, Pola, Loha and Noa separate.
+- Show complete jewellery; never crop items or pad images with excessive blank space.
+
+Be exact about what is verified and what remains unverified. Never report complete QA or production release unless it actually passed.
