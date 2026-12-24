@@ -9,11 +9,11 @@ function istDate(value){
  return p.year+"-"+p.month+"-"+p.day;
 }
 function extractRate(html){
- const dateMatch=html.match(/(\d{1,2})\s+(জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)\s*,?\s*(\d{4})\s+কলকাতায় প্রতি গ্রাম/);
- if(!dateMatch)throw new Error("ABP publication date not found");
- const day=latinDigits(dateMatch[1]).padStart(2,"0"),year=latinDigits(dateMatch[3]),month=MONTHS[dateMatch[2]];
- const date=year+"-"+month+"-"+day;
  const text=latinDigits(html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," "));
+ const dateMatch=text.match(/(\d{1,2})\s+(জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)\s*,?\s*(\d{4})\s+কলকাতায় প্রতি গ্রাম/);
+ if(!dateMatch)throw new Error("ABP publication date not found");
+ const day=dateMatch[1].padStart(2,"0"),year=dateMatch[3],month=MONTHS[dateMatch[2]];
+ const date=year+"-"+month+"-"+day;
  const marker=text.search(/916\s*\/\s*22\s*ক্য\s*:?\s*10\s*গ্রাম/);
  if(marker<0)throw new Error("ABP 916/22K section not found");
  const segment=text.slice(marker,marker+700).split(/9950\s*\/\s*24/)[0];
