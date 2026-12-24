@@ -133,3 +133,8 @@
  .process-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
  .process-card{min-height:0!important;padding:17px!important}
 }
+
+
+/* Temporary text-only story layout while the supplied original still-life image is restored. */
+.story-grid--text-only{grid-template-columns:minmax(0,1fr)!important;max-width:920px;margin-inline:auto}
+.story-grid--text-only .story-copy{width:100%;max-width:920px}
