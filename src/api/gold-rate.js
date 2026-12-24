@@ -14,7 +14,7 @@ function extractRate(html){
  if(!dateMatch)throw new Error("ABP publication date not found");
  const day=dateMatch[1].padStart(2,"0"),year=dateMatch[3],month=MONTHS[dateMatch[2]];
  const date=year+"-"+month+"-"+day;
- const marker=text.search(/916\s*\/\s*22\s*ক্য\s*:?\s*10\s*গ্রাম/);
+ const marker=text.search(/916\s*\/\s*22\s*ক্য[াঃ:]*\s*10\s*গ্রাম/);
  if(marker<0)throw new Error("ABP 916/22K section not found");
  const segment=text.slice(marker,marker+700).split(/9950\s*\/\s*24/)[0];
  const amounts=[...segment.matchAll(/₹\s*([\d,]+)/g)].map(m=>Number(m[1].replace(/,/g,""))).filter(n=>Number.isFinite(n)&&n>0);

@@ -133,3 +133,8 @@
  .process-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
  .process-card{min-height:0!important;padding:17px!important}
 }
+
+
+/* Keep the story section clean while its corrupted source photograph is replaced. */
+.story-grid--text-only{grid-template-columns:minmax(0,1fr)!important;max-width:920px;margin-inline:auto}
+.story-grid--text-only .story-copy{width:100%;max-width:920px}
