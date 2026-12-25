@@ -241,8 +241,8 @@ async function rate(){
   if(source){const link=document.createElement("a");link.href="https://www.anandabazar.com/business/today-gold-price-in-kolkata";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Anandabazar Patrika · Kolkata · 916/22K ↗";source.replaceChildren(link);}
 
  }catch{
-  const fallbackDate="2026-12-24";
-  if(value)value.textContent="₹118,950";
+  const fallbackDate="2026-12-25";
+  if(value)value.textContent="₹120,500";
   if(status)status.textContent=tr("rateLastVerified");
   if(rateDate)rateDate.textContent=new Date(fallbackDate+"T00:00:00+05:30").toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
   if(checked)checked.textContent=new Date().toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});

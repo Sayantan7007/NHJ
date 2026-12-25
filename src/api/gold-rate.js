@@ -1,6 +1,6 @@
 const SOURCE_URL="https://www.anandabazar.com/business/today-gold-price-in-kolkata";
 const SOURCE_PAGE=SOURCE_URL;
-const FALLBACK={rate:118950,date:"2026-12-24"};
+const FALLBACK={rate:120500,date:"2026-12-25"};
 const MONTHS={"জানুয়ারি":"01","ফেব্রুয়ারি":"02","মার্চ":"03","এপ্রিল":"04","মে":"05","জুন":"06","জুলাই":"07","আগস্ট":"08","সেপ্টেম্বর":"09","অক্টোবর":"10","নভেম্বর":"11","ডিসেম্বর":"12"};
 function latinDigits(value){return String(value).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d)));}
 function istDate(value){
