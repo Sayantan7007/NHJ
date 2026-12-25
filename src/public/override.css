@@ -12,9 +12,7 @@
 .hero-image img{object-fit:cover!important;object-position:50% 50%!important;padding:0!important;transform:none!important;}
 
 
-/* NHJ: compact customer journey, full-image presentation and accessible theme toggle. */
-.theme-btn{width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(225,197,143,.55);border-radius:50%;background:transparent;color:#fff4df;font-size:18px;line-height:1;display:grid;place-items:center}
-.theme-btn:hover,.theme-btn:focus-visible{background:rgba(225,197,143,.14);outline:2px solid var(--gold2);outline-offset:2px}
+/* NHJ: compact customer journey and responsive header. */
 .process{background:#3d1b25!important;color:#fff4e6!important}
 .process-layout{display:grid;grid-template-columns:minmax(220px,.62fr) minmax(0,1.38fr);gap:42px;align-items:start}
 .process-intro h2{font:600 clamp(38px,4vw,54px)/.98 var(--serif);color:#fff4e6;margin:13px 0 16px}
@@ -34,42 +32,12 @@
 .rate-meta a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .rate-note{margin:14px 0 0;font-size:10px!important;line-height:1.65!important;color:var(--muted)!important}
 .story-image img,.hero-image img{object-fit:contain!important;object-position:center!important}
-:root[data-theme="dark"]{color-scheme:dark;--green:#0d1d17;--green2:#142a22;--deep:#09140f;--wine:#a85a62;--wine2:#24141a;--gold:#c5a56b;--gold2:#e4c990;--paper:#19251f;--cream:#111b16;--line:#394940;--muted:#b9bdb5;--shadow:0 18px 48px rgba(0,0,0,.35)}
-:root[data-theme="dark"] body{background:var(--cream);color:#f2eee4}
-:root[data-theme="dark"] .collections,:root[data-theme="dark"] .visit{background:var(--paper)}
-:root[data-theme="dark"] .catalogue,:root[data-theme="dark"] .rates{background:var(--cream)}
-:root[data-theme="dark"] .section-head h2,:root[data-theme="dark"] .rates h2,:root[data-theme="dark"] .visit h2,:root[data-theme="dark"] .collection-copy h3,:root[data-theme="dark"] .product-info h3,:root[data-theme="dark"] .modal-details h2,:root[data-theme="dark"] .detail-list b,:root[data-theme="dark"] form h3{color:#f4eddf}
-:root[data-theme="dark"] .section-head>p,:root[data-theme="dark"] .collection-copy p,:root[data-theme="dark"] .product-info p,:root[data-theme="dark"] .product-code,:root[data-theme="dark"] .modal-details>p,:root[data-theme="dark"] .detail-list span,:root[data-theme="dark"] .visit-copy>p{color:var(--muted)}
-:root[data-theme="dark"] .collection-card,:root[data-theme="dark"] .product{background:#1a2922;border-color:var(--line)}
-:root[data-theme="dark"] .collection-copy a,:root[data-theme="dark"] .product-cat,:root[data-theme="dark"] .product-code strong{color:var(--gold2)}
-:root[data-theme="dark"] .product-open{background:#1a2922;color:var(--gold2);border-color:var(--line)}
-:root[data-theme="dark"] .product-open:hover{background:#24362d}
-:root[data-theme="dark"] .toolbar input,:root[data-theme="dark"] .toolbar select,:root[data-theme="dark"] .form-grid input,:root[data-theme="dark"] .form-grid textarea{background:#13221b;color:#f3efe5;border-color:var(--line)}
-:root[data-theme="dark"] .chip{background:#1a2922;color:#e7dfd2;border-color:var(--line)}
-:root[data-theme="dark"] .chip.active,:root[data-theme="dark"] .chip:hover{background:#294238;color:#fff;border-color:var(--gold)}
-:root[data-theme="dark"] .hours,:root[data-theme="dark"] .hours>div{border-color:var(--line)}
-:root[data-theme="dark"] .hours b{color:#e5d7b7}
-:root[data-theme="dark"] .modal-box{background:var(--paper)}
-:root[data-theme="dark"] .modal-photos{background:#14231c}
-:root[data-theme="dark"] .main-photo,:root[data-theme="dark"] .thumb{background:#1d2b24;border-color:var(--line)}
-:root[data-theme="dark"] .close{background:#1b2a23;color:#f3ead9;border-color:var(--line)}
-:root[data-theme="dark"] .detail-list,:root[data-theme="dark"] .detail-list>div,:root[data-theme="dark"] form{border-color:var(--line)}
-:root[data-theme="dark"] #statusMessage{color:#d8c18e}
-:root[data-theme="dark"] .empty{background:#1a2922;color:var(--muted)}
-:root[data-theme="dark"] .map.map-card{border-color:var(--line)}
-:root[data-theme="dark"] .rate-panel{background:#0c1d16}
-:root[data-theme="dark"] .rate-note{color:var(--muted)!important}
-:root[data-theme="dark"] .story{background:#0e271e}
-:root[data-theme="dark"] footer{background:#08120e}
-@media(max-width:760px){.theme-btn{width:34px;height:34px;flex-basis:34px;font-size:16px}.process-layout{grid-template-columns:1fr;gap:24px}.process-cards{grid-template-columns:1fr}.process-card{min-height:0;padding:18px}.rate-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.process-card{animation:none!important}}
 
 /* Dynamic silver reference and compact rate panel. */
 .silver-rate-reference{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:13px 0 0;border-top:1px solid rgba(225,197,143,.3)}
 .silver-rate-reference small{font-size:10px;color:#d9d2c5;letter-spacing:.05em}
 .silver-rate-reference b{font:600 22px/1.1 var(--serif);color:var(--gold2);text-align:right}
-:root[data-theme="dark"] .silver-rate-reference{border-color:var(--line)}
-:root[data-theme="dark"] .silver-rate-reference small{color:var(--muted)}
 
 /* NHJ gallery controls: keep all five distinct choices visible together. */
 #thumbs.thumbs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;margin-top:12px!important}
@@ -138,3 +106,144 @@
 /* Keep the story section clean while its corrupted source photograph is replaced. */
 .story-grid--text-only{grid-template-columns:minmax(0,1fr)!important;max-width:920px;margin-inline:auto}
 .story-grid--text-only .story-copy{width:100%;max-width:920px}
+
+
+/* Stage 1: centered navigation, explicit language control and Bengali/Hindi typography. */
+@media(min-width:1051px){
+  .header-inner{position:relative!important;justify-content:space-between!important}
+  #nav{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(18px,2vw,30px)!important;white-space:nowrap!important;max-width:calc(100% - 410px)!important}
+  #nav a{font-size:clamp(12px,.96vw,14px)!important;font-weight:800!important;letter-spacing:.08em!important;padding:12px 0!important}
+}
+.language-control{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:3px!important;flex:0 0 auto!important;min-width:92px!important;margin-left:10px!important}
+.language-control label{display:block!important;color:var(--gold2)!important;font-size:8px!important;font-weight:800!important;letter-spacing:.15em!important;line-height:1.2!important;text-transform:uppercase!important}
+#language{width:104px!important;min-width:104px!important;height:36px!important;flex:0 0 104px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(225,197,143,.7)!important;background:rgba(255,253,248,.08)!important;color:#fffdf6!important;font-size:12px!important;font-weight:700!important;letter-spacing:.01em!important;border-radius:2px!important}
+#language option{background:#fffdf6!important;color:#25251f!important}
+@media(min-width:761px) and (max-width:1050px){
+  .header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto 40px!important;grid-template-areas:"brand language theme" "nav nav nav"!important;row-gap:7px!important;column-gap:15px!important;padding-block:9px!important}
+  .brand{grid-area:brand!important}
+  #nav{grid-area:nav!important;position:static!important;transform:none!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(15px,2.2vw,25px)!important;max-width:none!important;margin:0!important;padding:0 0 5px!important;white-space:normal!important}
+  #nav a{font-size:12px!important;padding:7px 0!important}
+  .language-control{grid-area:language!important;margin:0!important}
+  #themeToggle{grid-area:theme!important;margin:0!important}
+  #menuBtn{display:none!important}
+}
+@media(max-width:760px){
+  .header-inner{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;min-height:74px!important;padding:8px 10px!important}
+  .brand{gap:8px!important;min-width:0!important;flex:0 1 auto!important}
+  .brand-mark{width:34px!important;height:34px!important;flex:0 0 34px!important;font-size:14px!important}
+  .brand-mark:after{inset:4px!important}
+  .brand-name b{font-size:15px!important;letter-spacing:.08em!important}
+  .brand-name small{font-size:6.5px!important;letter-spacing:.16em!important}
+  .menu-btn{flex:0 0 auto!important;padding:7px 8px!important;font-size:9px!important}
+  .language-control{min-width:0!important;width:82px!important;flex:0 0 82px!important;margin:0!important;gap:2px!important}
+  .language-control label{font-size:7px!important;letter-spacing:.12em!important}
+  #language{width:82px!important;min-width:82px!important;flex-basis:82px!important;height:32px!important;padding:5px 5px!important;font-size:11px!important}
+  #themeToggle{width:33px!important;height:33px!important;flex:0 0 33px!important;margin:0!important;font-size:15px!important}
+  #nav{position:absolute!important;top:100%!important;left:0!important;right:0!important;transform:none!important;max-width:none!important;margin:0!important;white-space:normal!important}
+}
+@media(max-width:360px){
+  .header-inner{gap:4px!important;padding-inline:7px!important}
+  .brand{gap:6px!important}
+  .brand-name b{font-size:13px!important}
+  .brand-name small{font-size:5.8px!important;letter-spacing:.13em!important}
+  .language-control,#language{width:76px!important;min-width:76px!important;flex-basis:76px!important}
+  #themeToggle{width:31px!important;height:31px!important;flex-basis:31px!important}
+}
+html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea,
+html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea{
+  font-family:"Noto Sans Bengali","Noto Sans Devanagari",Manrope,Arial,sans-serif!important;
+  line-height:1.82;
+}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .kicker,
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .kicker{
+  font-family:"Noto Sans Bengali","Noto Sans Devanagari",sans-serif!important;
+  font-style:normal!important;letter-spacing:0!important;line-height:1.42!important;
+  font-weight:600!important;overflow:visible!important;overflow-wrap:anywhere!important;
+}
+html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{
+  font-size:clamp(34px,4.2vw,60px)!important;line-height:1.42!important;
+  letter-spacing:0!important;margin:22px 0 20px!important;max-width:760px!important;
+}
+html[lang="bn"] .hero h1 em,html[lang="hi"] .hero h1 em{font-style:normal!important}
+html[lang="bn"] .section-head h2,html[lang="bn"] .story h2,html[lang="bn"] .rates h2,html[lang="bn"] .visit h2,
+html[lang="hi"] .section-head h2,html[lang="hi"] .story h2,html[lang="hi"] .rates h2,html[lang="hi"] .visit h2{
+  font-size:clamp(29px,3.5vw,45px)!important;line-height:1.4!important;letter-spacing:0!important;
+}
+html[lang="bn"] .collection-copy h3,html[lang="bn"] .product-info h3,html[lang="bn"] .process-card h3,
+html[lang="hi"] .collection-copy h3,html[lang="hi"] .product-info h3,html[lang="hi"] .process-card h3{
+  font-size:clamp(16px,1.7vw,22px)!important;line-height:1.45!important;letter-spacing:0!important;
+}
+html[lang="bn"] .modal-details h2,html[lang="hi"] .modal-details h2{
+  font-size:clamp(24px,3vw,33px)!important;line-height:1.42!important;letter-spacing:0!important;
+}
+html[lang="bn"] .owner strong,html[lang="bn"] .designer b,html[lang="hi"] .owner strong,html[lang="hi"] .designer b{
+  font-family:"Noto Sans Bengali","Noto Sans Devanagari",sans-serif!important;
+  font-size:18px!important;line-height:1.5!important;letter-spacing:0!important;
+}
+html[lang="bn"] .story-copy p,html[lang="hi"] .story-copy p,
+html[lang="bn"] .hero-copy>p,html[lang="hi"] .hero-copy>p,
+html[lang="bn"] .section-head>p,html[lang="hi"] .section-head>p{
+  font-size:13px!important;line-height:1.95!important;overflow-wrap:anywhere!important;
+}
+html[lang="bn"] .detail-list>div,html[lang="hi"] .detail-list>div{
+  grid-template-columns:minmax(88px,.72fr) minmax(0,1.28fr)!important;
+  gap:10px!important;font-size:11px!important;line-height:1.7!important;
+  align-items:start!important;overflow-wrap:anywhere!important;
+}
+html[lang="bn"] .detail-list span,html[lang="bn"] .detail-list b,
+html[lang="hi"] .detail-list span,html[lang="hi"] .detail-list b{min-width:0!important;overflow-wrap:anywhere!important}
+html[lang="bn"] .language-control label,html[lang="hi"] .language-control label{font-family:Manrope,Arial,sans-serif!important}
+@media(max-width:760px){
+  html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{font-size:clamp(30px,8.5vw,42px)!important;line-height:1.5!important;margin:14px 0 16px!important}
+  html[lang="bn"] .section-head h2,html[lang="bn"] .story h2,html[lang="bn"] .rates h2,html[lang="bn"] .visit h2,
+  html[lang="hi"] .section-head h2,html[lang="hi"] .story h2,html[lang="hi"] .rates h2,html[lang="hi"] .visit h2{
+    font-size:clamp(26px,7.2vw,35px)!important;line-height:1.45!important;
+  }
+  html[lang="bn"] .modal-details h2,html[lang="hi"] .modal-details h2{font-size:27px!important;line-height:1.45!important}
+  html[lang="bn"] .detail-list>div,html[lang="hi"] .detail-list>div{grid-template-columns:minmax(82px,.78fr) minmax(0,1.22fr)!important;font-size:10px!important}
+}
+
+/* Alternate theme: invert the light palette into warm greens, wine and ivory; avoid black surfaces. */
+  color-scheme:light!important;
+  --green:#365b49!important;--green2:#4b6e59!important;--deep:#2a4939!important;
+  --wine:#7a414b!important;--wine2:#59343c!important;--gold:#a97f43!important;--gold2:#ddc18a!important;
+  --paper:#f4ead8!important;--cream:#e5d7c2!important;--line:#c8b89c!important;--muted:#625b50!important;
+  --shadow:0 16px 38px rgba(64,48,32,.14)!important;
+}
+  background:#fffaf0!important;color:#2d332c!important;border-color:#bbaa8e!important;
+}
+  transition:background-color .32s ease,color .32s ease,border-color .32s ease!important;
+}
+.detail-list>div{grid-template-columns:minmax(96px,.72fr) minmax(0,1.28fr)!important;align-items:start!important;line-height:1.65!important}
+.detail-list span,.detail-list b{min-width:0!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){.detail-list>div{grid-template-columns:minmax(82px,.78fr) minmax(0,1.22fr)!important;font-size:10px!important}}
+
+
+/* Final sizing pass: keep the language select compact and give Latin headings safe line boxes. */
+#language{flex:0 0 auto!important;height:36px!important;min-height:36px!important;max-height:36px!important;line-height:1.2!important;box-sizing:border-box!important}
+@media(max-width:760px){#language{flex:0 0 auto!important;height:32px!important;min-height:32px!important;max-height:32px!important}}
+@media(min-width:761px) and (max-width:1050px){#language{flex:0 0 auto!important;height:36px!important}}
+@media(max-width:360px){#language{flex:0 0 auto!important;height:32px!important}}
+.hero h1{line-height:1.08!important}
+.section-head h2,.story h2,.rates h2,.visit h2{line-height:1.12!important}
+.collection-copy h3,.product-info h3,.steps h3,.process-card h3,.modal-details h2{line-height:1.16!important}
+.owner strong,.designer b{line-height:1.12!important}
+html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea{font-family:"Noto Sans Bengali",sans-serif!important}
+html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea{font-family:"Noto Sans Devanagari",sans-serif!important}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .kicker{font-family:"Noto Sans Bengali",sans-serif!important}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .kicker{font-family:"Noto Sans Devanagari",sans-serif!important}
+
+/* Header correction: navigation occupies its own centred row; no theme control exists. */
+@media(min-width:761px){
+ .header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand language" "nav nav"!important;align-items:center!important;row-gap:10px!important;column-gap:18px!important;min-height:112px!important;padding-block:12px!important}
+ .brand{grid-area:brand!important}
+ .language-control{grid-area:language!important;justify-self:end!important;margin:0!important}
+ #nav{grid-area:nav!important;position:static!important;left:auto!important;top:auto!important;transform:none!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(24px,3.4vw,48px)!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 5px!important;white-space:nowrap!important}
+ #nav a{font-size:15px!important;font-weight:800!important;letter-spacing:.075em!important;padding:10px 0!important;line-height:1.25!important}
+ #menuBtn{display:none!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .header-inner{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand language" "nav nav"!important}
+ #nav{gap:clamp(16px,2.3vw,26px)!important}
+ #nav a{font-size:13px!important;letter-spacing:.045em!important}
+}
