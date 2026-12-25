@@ -310,3 +310,18 @@ html[lang="bn"] .language-control label,html[lang="hi"] .language-control label{
 .detail-list>div{grid-template-columns:minmax(96px,.72fr) minmax(0,1.28fr)!important;align-items:start!important;line-height:1.65!important}
 .detail-list span,.detail-list b{min-width:0!important;overflow-wrap:anywhere!important}
 @media(max-width:760px){.detail-list>div{grid-template-columns:minmax(82px,.78fr) minmax(0,1.22fr)!important;font-size:10px!important}}
+
+
+/* Final sizing pass: keep the language select compact and give Latin headings safe line boxes. */
+#language{flex:0 0 auto!important;height:36px!important;min-height:36px!important;max-height:36px!important;line-height:1.2!important;box-sizing:border-box!important}
+@media(max-width:760px){#language{flex:0 0 auto!important;height:32px!important;min-height:32px!important;max-height:32px!important}}
+@media(min-width:761px) and (max-width:1050px){#language{flex:0 0 auto!important;height:36px!important}}
+@media(max-width:360px){#language{flex:0 0 auto!important;height:32px!important}}
+.hero h1{line-height:1.08!important}
+.section-head h2,.story h2,.rates h2,.visit h2{line-height:1.12!important}
+.collection-copy h3,.product-info h3,.steps h3,.process-card h3,.modal-details h2{line-height:1.16!important}
+.owner strong,.designer b{line-height:1.12!important}
+html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea{font-family:"Noto Sans Bengali",sans-serif!important}
+html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea{font-family:"Noto Sans Devanagari",sans-serif!important}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .kicker{font-family:"Noto Sans Bengali",sans-serif!important}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .kicker{font-family:"Noto Sans Devanagari",sans-serif!important}
