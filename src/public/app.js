@@ -179,7 +179,7 @@ if(["BG-NOA-001","BG-SHK-001","BG-POL-001","BG-LOH-001"].includes(code))return l
 return lang==="bn"?"916 BIS-হলমার্কযুক্ত সোনা · ২২ ক্যারেট":lang==="hi"?"916 BIS हॉलमार्क वाला सोना · 22 कैरेट":p.purity;
 }
 function applyLanguage(lang){
-const d=tx[lang]||tx.en;document.documentElement.lang=lang;
+const d=tx[lang]||tx.en;document.documentElement.lang=lang;const languageState=document.querySelector("#language");if(languageState)languageState.value=lang;document.querySelectorAll("[data-language-button]").forEach(button=>{const active=button.getAttribute("data-language-button")===lang;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
 document.querySelectorAll("[data-t]").forEach(el=>{const k=el.getAttribute("data-t");if(d[k]!==undefined)el.innerHTML=d[k];});
 document.querySelectorAll("[data-placeholder-t]").forEach(el=>{const k=el.getAttribute("data-placeholder-t");if(d[k]!==undefined)el.setAttribute("placeholder",d[k]);});
 document.querySelectorAll("[data-aria-t]").forEach(el=>{const k=el.getAttribute("data-aria-t");if(d[k]!==undefined)el.setAttribute("aria-label",d[k]);});
@@ -220,7 +220,7 @@ document.querySelector("#closeModal").onclick=close;document.querySelector("#mod
 document.querySelector("#search").addEventListener("input",render);categorySel.addEventListener("change",()=>setCategory(categorySel.value));document.querySelector("#sort").addEventListener("change",render);
 document.querySelector("#enquiry").addEventListener("submit",async e=>{e.preventDefault();if(!chosen)return;const d=tx[currentLang()]||tx.en,txt=d.enquiryTitle+"\n"+d.enquiryDesign+": "+productLabel(chosen)+"\n"+d.enquiryReference+": "+chosen.code+"\n"+d.enquiryCollection+": "+categoryLabel(chosen.category)+"\n"+d.enquiryPurity+": "+productPurity(chosen)+"\n"+d.enquiryName+": "+document.querySelector("#customerName").value+"\n"+d.enquiryMobile+": "+document.querySelector("#customerPhone").value+"\n"+d.enquiryPreferences+": "+(document.querySelector("#customerNote").value||d.notSpecified);try{await navigator.clipboard.writeText(txt);document.querySelector("#statusMessage").textContent=d.enquiryCopied;}catch{const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();document.querySelector("#statusMessage").textContent=d.enquiryPrepared;}});
 document.querySelector("#menuBtn").onclick=function(){const nav=document.querySelector("nav"),open=nav.classList.toggle("open");this.setAttribute("aria-expanded",String(open));this.textContent=tr(open?"menuClose":"menuOpen");this.setAttribute("aria-label",tr("menuAria"));};document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelector("nav").classList.remove("open");document.querySelector("#menuBtn").setAttribute("aria-expanded","false");document.querySelector("#menuBtn").textContent=tr("menuOpen");}));
-document.querySelector("#language").addEventListener("change",e=>applyLanguage(e.target.value));
+document.querySelector("#language").addEventListener("change",e=>applyLanguage(e.target.value));document.querySelectorAll("[data-language-button]").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.getAttribute("data-language-button"))));
 
 document.querySelector("#year").textContent=new Date().getFullYear();applyLanguage("en");
 async function rate(){
