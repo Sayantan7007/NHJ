@@ -289,3 +289,10 @@ html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .kicker
 }
 .hours-break{display:flex!important;justify-content:space-between!important;align-items:center!important}
 .hours-break b{font-weight:800!important;color:var(--wine)!important}
+
+/* Our Story: supplied terracotta jewellery still-life, full portrait composition. */
+.story-grid--with-image{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:clamp(30px,5vw,68px)!important;align-items:center!important;max-width:1180px!important;margin-inline:auto!important}
+.story-grid--with-image .story-image{width:100%!important;aspect-ratio:736/916!important;max-height:650px!important;min-height:0!important;overflow:hidden!important;background:#633a27!important;border:1px solid rgba(215,184,120,.28)!important}
+.story-grid--with-image .story-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;background:#633a27!important}
+.story-grid--with-image .story-copy{min-width:0!important;width:100%!important;max-width:none!important}
+@media(max-width:760px){.story-grid--with-image{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}.story-grid--with-image .story-image{width:min(100%,560px)!important;max-height:none!important;aspect-ratio:736/916!important;margin-inline:auto!important}.story-grid--with-image .story-copy{max-width:none!important}}
