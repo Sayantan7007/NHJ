@@ -1,6 +1,6 @@
 const SOURCE_URL="https://www.anandabazar.com/business/today-gold-price-in-kolkata";
 const SOURCE_PAGE=SOURCE_URL;
-const FALLBACK={rate:120500,date:"2026-12-25"};
+const FALLBACK={rate:120250,date:"2026-12-27"};
 const MONTHS={"জানুয়ারি":"01","ফেব্রুয়ারি":"02","মার্চ":"03","এপ্রিল":"04","মে":"05","জুন":"06","জুলাই":"07","আগস্ট":"08","সেপ্টেম্বর":"09","অক্টোবর":"10","নভেম্বর":"11","ডিসেম্বর":"12"};
 function latinDigits(value){return String(value).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d)));}
 function istDate(value){
@@ -24,10 +24,11 @@ function extractRate(html){
 }
 export default async function handler(req,res){
  res.setHeader("content-type","application/json; charset=utf-8");
- res.setHeader("cache-control","public, s-maxage=300, stale-while-revalidate=86400");
+ res.setHeader("cache-control","no-store, no-cache, must-revalidate, max-age=0");
  if(req.method!=="GET"){res.setHeader("allow","GET");return res.status(405).json({status:"error",message:"Method not allowed"});}
  try{
-  const upstream=await fetch(SOURCE_URL,{method:"GET",cache:"no-store",headers:{accept:"text/html,application/xhtml+xml","user-agent":"Mozilla/5.0 (compatible; NHJ-Gold-Rate/1.0)"},signal:AbortSignal.timeout(10000)});
+  const liveUrl=SOURCE_URL+"?nocache="+Date.now();
+  const upstream=await fetch(liveUrl,{method:"GET",cache:"no-store",headers:{accept:"text/html,application/xhtml+xml","cache-control":"no-cache","pragma":"no-cache","user-agent":"Mozilla/5.0 (compatible; NHJ-Gold-Rate/1.0)"},signal:AbortSignal.timeout(12000)});
   if(!upstream.ok)throw new Error("ABP returned "+upstream.status);
   const parsed=extractRate(await upstream.text());
   if(parsed.date>istDate(new Date()))throw new Error("ABP publication date is in the future");
