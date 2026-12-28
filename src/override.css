@@ -296,3 +296,42 @@ html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .kicker
 .story-grid--with-image .story-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;background:#633a27!important}
 .story-grid--with-image .story-copy{min-width:0!important;width:100%!important;max-width:none!important}
 @media(max-width:760px){.story-grid--with-image{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}.story-grid--with-image .story-image{width:min(100%,560px)!important;max-height:none!important;aspect-ratio:736/916!important;margin-inline:auto!important}.story-grid--with-image .story-copy{max-width:none!important}}
+
+/* NHJ production correction: compact, level header and clear language buttons. */
+@media (min-width: 761px){
+ .header-inner{display:grid!important;grid-template-columns:minmax(175px,1fr) auto minmax(150px,1fr)!important;grid-template-areas:"brand nav language"!important;align-items:center!important;column-gap:clamp(12px,1.5vw,24px)!important;min-height:74px!important;padding:7px clamp(16px,2.4vw,36px)!important}
+ .brand{grid-area:brand!important;align-self:center!important}
+ #nav{grid-area:nav!important;justify-self:center!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(13px,1.5vw,23px)!important;margin:0!important;padding:0!important}
+ #nav a{font-size:clamp(11px,1.05vw,14px)!important;line-height:1.2!important;padding:8px 0!important;white-space:nowrap!important}
+ .language-control{grid-area:language!important;justify-self:end!important;align-self:center!important;margin:0!important}
+}
+.language-state{display:none!important}
+.language-switcher{display:flex!important;align-items:center!important;gap:4px!important;padding:3px!important;border:1px solid rgba(215,184,120,.55)!important;border-radius:6px!important;background:rgba(12,38,31,.38)!important}
+.language-switcher button{min-height:32px!important;padding:7px 10px!important;font-size:11px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important}
+.language-switcher button.active{background:#d7b878!important;color:#173b32!important}
+@media (min-width:761px) and (max-width:1050px){
+ .header-inner{grid-template-columns:minmax(135px,1fr) auto minmax(112px,1fr)!important;column-gap:8px!important;padding-inline:12px!important}
+ #nav{gap:10px!important}#nav a{font-size:10px!important;letter-spacing:0!important}
+ .brand-mark{width:37px!important;height:37px!important;flex-basis:37px!important}
+ .brand-name b{font-size:15px!important}.brand-name small{font-size:7px!important}
+ .language-switcher button{padding:6px 7px!important;font-size:9px!important}
+}
+.story-grid--with-image{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:clamp(28px,4.5vw,64px)!important;align-items:center!important;max-width:1220px!important;margin-inline:auto!important}
+.story-grid--with-image .story-image{display:block!important;width:100%!important;aspect-ratio:512/637!important;max-height:650px!important;min-height:0!important;margin:0!important;overflow:hidden!important;background:#633a27!important;border:1px solid rgba(215,184,120,.3)!important}
+.story-grid--with-image .story-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important}
+.story-grid--with-image .story-copy{min-width:0!important;width:100%!important;max-width:none!important}
+html[lang="bn"] body{font-family:"Noto Sans Bengali",sans-serif!important}
+html[lang="hi"] body{font-family:"Noto Sans Devanagari",sans-serif!important}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3{font-family:"Noto Sans Bengali","Noto Sans Devanagari",sans-serif!important;letter-spacing:0!important;line-height:1.38!important;overflow-wrap:anywhere!important;word-break:normal!important}
+html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{font-size:clamp(30px,4.2vw,58px)!important}
+html[lang="bn"] .story h2,html[lang="hi"] .story h2{font-size:clamp(28px,3.6vw,48px)!important;line-height:1.35!important}
+html[lang="bn"] #nav a,html[lang="hi"] #nav a{font-family:"Noto Sans Bengali","Noto Sans Devanagari",sans-serif!important;font-size:clamp(10px,.95vw,12px)!important;letter-spacing:0!important}
+html[lang="bn"] p,html[lang="hi"] p{line-height:1.85!important}
+@media(max-width:760px){
+ .story-grid--with-image{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+ .story-grid--with-image .story-image{width:min(100%,512px)!important;max-height:none!important;margin-inline:auto!important}
+ .story-grid--with-image .story-copy{max-width:none!important}
+ .header-inner{min-height:70px!important}
+ .language-switcher button{min-height:30px!important;padding:6px 8px!important;font-size:10px!important}
+ html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{font-size:clamp(28px,8vw,42px)!important}
+}
