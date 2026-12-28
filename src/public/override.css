@@ -335,3 +335,15 @@ html[lang="bn"] p,html[lang="hi"] p{line-height:1.85!important}
  .language-switcher button{min-height:30px!important;padding:6px 8px!important;font-size:10px!important}
  html[lang="bn"] .hero h1,html[lang="hi"] .hero h1{font-size:clamp(28px,8vw,42px)!important}
 }
+
+
+/* Final Our Story image correction: no frame or decorative double border. */
+.story-grid--with-image .story-image,.story-grid--with-image .story-image::before,.story-grid--with-image .story-image::after{border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;background:transparent!important;content:none!important}
+.story-grid--with-image .story-image{display:block!important;width:100%!important;max-width:480px!important;aspect-ratio:4/5!important;max-height:640px!important;overflow:hidden!important;margin:0 auto!important}
+.story-grid--with-image .story-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.rate-meta--clean{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 26px!important;align-items:start!important}
+.rate-meta--clean .rate-source-row{min-width:0!important;overflow-wrap:anywhere!important}
+.rate-meta--clean .silver-rate-reference{grid-column:1/-1!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding-top:17px!important;border-top:1px solid rgba(215,184,120,.32)!important}
+.rate-meta--clean .silver-rate-reference small{font-size:12px!important}.rate-meta--clean .silver-rate-reference b{white-space:nowrap!important}
+.rate-note{max-width:780px!important;font-size:11px!important;line-height:1.7!important}
+@media(max-width:760px){.story-grid--with-image .story-image{width:min(100%,480px)!important;max-width:480px!important;aspect-ratio:4/5!important}.rate-meta--clean{grid-template-columns:1fr!important;gap:14px!important}.rate-meta--clean .silver-rate-reference{grid-column:1!important;flex-wrap:wrap!important}}
