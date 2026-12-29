@@ -44,6 +44,9 @@ const additionalGalleryOverrides={
  "NHJ-TO-WST-001":["corrected-TO-WST.webp","TO-WST-001.webp","TO-WST-003.webp","TO-WST-004.webp","TO-WST-005.webp"]
 };
 Object.entries(additionalGalleryOverrides).forEach(([code,files])=>{const product=products.find(item=>item.code===code);if(product){product.gallery=[...files];product.cover=files[0];}});
+// Premium catalogue covers (2026-12-29 overhaul): corrected/new studio imagery first in every gallery.
+const premiumCovers={"NHJ-RG-BBY-001": "corrected-RG-BBY.webp", "NHJ-RG-GNT-001": "corrected-RG-GNT.webp", "NHJ-RG-BTG-001": "corrected-RG-BTG.webp", "NHJ-RG-LDY-001": "corrected-RG-LDY.webp", "NHJ-ER-ETP-001": "ER-ETP.webp", "NHJ-ER-JHM-001": "ER-JHM-001-v1.webp", "NHJ-ER-DNG-001": "ER-DNG.webp", "NHJ-ER-PIP-001": "ER-PIP.webp", "NHJ-ER-HOP-001": "ER-HOP.webp", "NHJ-ER-PSA-001": "ER-PSA.webp", "NHJ-ER-ECH-001": "ER-ECH.webp", "NHJ-NK-SIT-001": "corrected-NK-SIT.webp", "NHJ-NK-CHK-001": "corrected-NK-CHK.webp", "NHJ-NK-RNH-001": "corrected-NK-RNH.webp", "NHJ-NK-TRD-001": "corrected-NK-TRD.webp", "NHJ-NK-LAY-001": "corrected-NK-LAY.webp", "NHJ-CP-CHN-001": "corrected-CP-CHN.webp", "NHJ-CP-PLN-001": "corrected-CP-PLN.webp", "NHJ-CP-FLR-001": "corrected-CP-FLR.webp", "NHJ-CP-TRD-001": "corrected-CP-TRD.webp", "NHJ-BG-RUL-001": "corrected-BG-RUL.webp", "NHJ-BG-BAL-001": "corrected-BG-BAL.webp", "NHJ-BG-SHK-001": "BG-SHK.webp", "NHJ-BG-POL-001": "BG-POL.webp", "NHJ-BG-LOH-001": "BG-LOH.webp", "NHJ-BG-NOA-001": "corrected-BG-NOA.webp", "NHJ-BG-BAU-001": "corrected-BG-BAU.webp", "NHJ-BG-CHR-001": "corrected-BG-CHR.webp", "NHJ-BR-LDY-001": "BR-LDY-001-v1.webp", "NHJ-BR-GNT-001": "corrected-BR-GNT.webp", "NHJ-BR-GBL-001": "corrected-BR-GBL.webp", "NHJ-BR-TRD-001": "corrected-BR-TRD.webp", "NHJ-TO-TIK-001": "corrected-TO-TIK.webp", "NHJ-TO-SIT-001": "corrected-TO-SIT.webp", "NHJ-TO-NTH-001": "corrected-TO-NTH.webp", "NHJ-TO-NUP-001": "corrected-TO-NUP.webp", "NHJ-TO-BCH-001": "corrected-TO-BCH.webp", "NHJ-TO-WST-001": "corrected-TO-WST.webp", "NHJ-NP-PIN-001": "corrected-NP-PIN.webp", "NHJ-NP-916-001": "corrected-NP-916.webp", "NHJ-NP-NTH-001": "corrected-NP-NTH.webp", "NHJ-NP-STD-001": "corrected-NP-STD.webp", "NHJ-SA-CHN-001": "SA-CHN.webp", "NHJ-SA-HBL-001": "SA-HBL.webp", "NHJ-SA-LBR-001": "SA-LBR.webp", "NHJ-SA-GBR-001": "SA-GBR.webp", "NHJ-SA-ANK-001": "SA-ANK.webp", "NHJ-SA-WST-001": "SA-WST.webp", "NHJ-SA-GLS-001": "SA-GLS.webp", "NHJ-SA-PLT-001": "SA-PLT.webp", "NHJ-SA-IDL-001": "SA-IDL.webp", "NHJ-SA-SDN-001": "SA-SDN.webp"};
+Object.entries(premiumCovers).forEach(([code,file])=>{const product=products.find(item=>item.code===code);if(product){product.cover=file;product.gallery=[file,...product.gallery.filter(f=>f!==file)].slice(0,5);}});
 const nosePin=products.find(product=>product.code==="NHJ-NP-PIN-001");
 if(nosePin)nosePin.purity="18K / 750 gold nose pin. Confirm the hallmark and HUID for the exact article.";
 
@@ -179,6 +182,7 @@ if(["BG-NOA-001","BG-SHK-001","BG-POL-001","BG-LOH-001"].includes(code))return l
 return lang==="bn"?"916 BIS-হলমার্কযুক্ত সোনা · ২২ ক্যারেট":lang==="hi"?"916 BIS हॉलमार्क वाला सोना · 22 कैरेट":p.purity;
 }
 function applyLanguage(lang){
+if(!["en","bn","hi"].includes(lang))lang="en";try{localStorage.setItem("nhj-lang",lang);}catch(e){}
 const d=tx[lang]||tx.en;document.documentElement.lang=lang;const languageState=document.querySelector("#language");if(languageState)languageState.value=lang;document.querySelectorAll("[data-language-button]").forEach(button=>{const active=button.getAttribute("data-language-button")===lang;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
 document.querySelectorAll("[data-t]").forEach(el=>{const k=el.getAttribute("data-t");if(d[k]!==undefined)el.innerHTML=d[k];});
 document.querySelectorAll("[data-placeholder-t]").forEach(el=>{const k=el.getAttribute("data-placeholder-t");if(d[k]!==undefined)el.setAttribute("placeholder",d[k]);});
@@ -222,13 +226,13 @@ document.querySelector("#enquiry").addEventListener("submit",async e=>{e.prevent
 document.querySelector("#menuBtn").onclick=function(){const nav=document.querySelector("nav"),open=nav.classList.toggle("open");this.setAttribute("aria-expanded",String(open));this.textContent=tr(open?"menuClose":"menuOpen");this.setAttribute("aria-label",tr("menuAria"));};document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelector("nav").classList.remove("open");document.querySelector("#menuBtn").setAttribute("aria-expanded","false");document.querySelector("#menuBtn").textContent=tr("menuOpen");}));
 document.querySelector("#language").addEventListener("change",e=>applyLanguage(e.target.value));document.querySelectorAll("[data-language-button]").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.getAttribute("data-language-button"))));
 
-document.querySelector("#year").textContent=new Date().getFullYear();applyLanguage("en");
+document.querySelector("#year").textContent=new Date().getFullYear();let savedLang=null;try{savedLang=localStorage.getItem("nhj-lang");}catch(e){}const browserLang=(navigator.language||"en").slice(0,2);applyLanguage(savedLang||(["bn","hi"].includes(browserLang)?browserLang:"en"));
 async function rate(){
  const lang=currentLang(),locale=lang==="bn"?"bn-IN":lang==="hi"?"hi-IN":"en-IN";
  const status=document.querySelector("#rateStatus"),value=document.querySelector("#rateValue"),rateDate=document.querySelector("#rateDate"),checked=document.querySelector("#rateChecked"),source=document.querySelector("#rateSource"),silver=document.querySelector("#silverRateValue");
  if(status)status.textContent=tr("rateChecking");
  if(value)value.textContent=tr("rateChecking");
- if(silver)silver.textContent="₹2,000 / 10 grams";
+ if(silver)silver.textContent=lang==="bn"?"₹২,০০০ / ১০ গ্রাম":lang==="hi"?"₹2,000 / 10 ग्राम":"₹2,000 / 10 grams";
  try{
   const response=await fetch("/api/gold-rate",{cache:"no-store",headers:{Accept:"application/json"}});
   const data=await response.json();
@@ -236,15 +240,15 @@ async function rate(){
   if(value)value.textContent="₹"+Number(data.gold916Per10g).toLocaleString(locale);
   if(status)status.textContent=data.status==="latest_published"?tr("rateLastPublished"):tr("rateLastVerified");
   if(rateDate)rateDate.textContent=new Date(data.publicationDate+"T00:00:00+05:30").toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
-  if(checked)checked.textContent=new Date(data.checkedAt).toLocaleString(locale,{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"});
-  if(source){const link=document.createElement("a");link.href="https://www.anandabazar.com/business/today-gold-price-in-kolkata";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Anandabazar Patrika · Kolkata · 916/22K ↗";source.replaceChildren(link);}
+  if(checked)checked.textContent=new Date(data.checkedAt).toLocaleString(locale,{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).replace(/\b(am|AM)\b/g,lang==="bn"?"সকাল":lang==="hi"?"सुबह":"am").replace(/\b(pm|PM)\b/g,lang==="bn"?"বিকেল":lang==="hi"?"शाम":"pm");
+  if(source){const link=document.createElement("a");link.href="https://www.anandabazar.com/business/today-gold-price-in-kolkata";link.target="_blank";link.rel="noopener noreferrer";link.textContent=lang==="bn"?"আনন্দবাজার পত্রিকা · কলকাতা · ৯১৬/২২ ক্যারেট ↗":lang==="hi"?"आनंदबाज़ार पत्रिका · कोलकाता · 916/22 कैरेट ↗":"Anandabazar Patrika · Kolkata · 916/22K ↗";source.replaceChildren(link);}
 
  }catch{
   if(value)value.textContent=tr("notAvailable");
   if(status)status.textContent=tr("rateUnavailable");
   if(rateDate)rateDate.textContent="—";
-  if(checked)checked.textContent=new Date().toLocaleString(locale,{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"});
-  if(source){const link=document.createElement("a");link.href="https://www.anandabazar.com/business/today-gold-price-in-kolkata";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Anandabazar Patrika ↗";source.replaceChildren(link);}
+  if(checked)checked.textContent=new Date().toLocaleString(locale,{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).replace(/\b(am|AM)\b/g,lang==="bn"?"সকাল":lang==="hi"?"सुबह":"am").replace(/\b(pm|PM)\b/g,lang==="bn"?"বিকেল":lang==="hi"?"शाम":"pm");
+  if(source){const link=document.createElement("a");link.href="https://www.anandabazar.com/business/today-gold-price-in-kolkata";link.target="_blank";link.rel="noopener noreferrer";link.textContent=lang==="bn"?"আনন্দবাজার পত্রিকা ↗":lang==="hi"?"आनंदबाज़ार पत्रिका ↗":"Anandabazar Patrika ↗";source.replaceChildren(link);}
  }
 }
 
