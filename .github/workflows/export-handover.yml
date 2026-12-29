@@ -1,0 +1,36 @@
+name: Export NHJ complete handover bundle
+on:
+  push:
+    branches:
+      - handover-export-2026-12-29
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build file inventory
+        run: |
+          mkdir -p HANDOVER
+          {
+            echo "NHJ repository inventory"
+            echo "Branch: handover-export-2026-12-29"
+            echo "Commit: $(git rev-parse HEAD)"
+            echo
+            git ls-files
+          } > HANDOVER/REPOSITORY_FILE_INVENTORY.txt
+      - name: Package complete tracked repository
+        run: |
+          zip -qr NHJ_REPOSITORY_SOURCE.zip . -x ".git/*" "node_modules/*" ".vercel/*"
+          sha256sum NHJ_REPOSITORY_SOURCE.zip > NHJ_REPOSITORY_SOURCE.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhj-repository-source
+          path: |
+            NHJ_REPOSITORY_SOURCE.zip
+            NHJ_REPOSITORY_SOURCE.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
