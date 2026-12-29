@@ -1,15 +1,17 @@
 NHJ repository file inventory
 Export branch: handover-export-2026-12-29
-Branch commit: 8a0ad328bf966676e1f5612ede6fc8e5d24df729
-Parent commit: c5e0ccc3ce0e1994999d5e60159830cb4133f3a3
-File count: 440
+Branch commit at inventory generation: 98ce5d5a0ab7b7a4b6fd52f4f0e2b4aeff7eb629
+GitHub main parent snapshot: 2307c2ee99aea3bb50a65015f350c70aa4db02e8
+Tracked file count (includes this inventory file): 442
 
       2184  .github/workflows/extract-waist-ornament-references.yml
       2024  .github/workflows/optimize-nose-images.yml
       2490  HANDOVER/AI_TRANSFER_START_PROMPT.md
-      1511  HANDOVER/EXPORT_PACKAGE_README.md
-     18233  HANDOVER/MASTER_PROJECT_HANDOVER.md
+      1559  HANDOVER/EXPORT_PACKAGE_README.md
+     18526  HANDOVER/MASTER_PROJECT_HANDOVER.md
      13177  HANDOVER/NHJ_PRODUCTION_HANDOVER_2026-12-25.md
+      1356  HANDOVER/OUR_STORY_ORIGINAL_IMAGE_STATUS.md
+     23890  HANDOVER/REPOSITORY_FILE_INVENTORY.txt
      39795  NHJ_HANDOVER_PROMPT_AND_STATUS.docx
         11  README.md
       1884  recovered-records/DRAFT_1_CHANGELOG.md
