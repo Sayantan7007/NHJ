@@ -79,7 +79,6 @@
 .header-inner{gap:clamp(8px,1.2vw,16px)!important}
 #nav{margin-left:auto!important}
 #language{margin-left:clamp(10px,1.4vw,20px)!important;flex:0 0 64px!important;width:64px!important;height:38px!important;min-width:64px!important;padding:7px 8px!important}
-#themeToggle{margin-left:8px!important;flex:0 0 38px!important;width:38px!important;height:38px!important}
 .hero-image{height:clamp(430px,47vw,610px)!important;min-height:0!important;background:#c7aa92!important}
 .hero-image img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 43%!important;padding:0!important}
 .collection-photo{height:auto!important;aspect-ratio:1.42/1!important;padding:0!important;background:#eee9df!important;overflow:hidden!important}
@@ -94,7 +93,6 @@
 @media(max-width:760px){
  .header-inner{gap:8px!important}
  #language{margin-left:auto!important;width:60px!important;flex-basis:60px!important;min-width:60px!important}
- #themeToggle{margin-left:6px!important;width:36px!important;height:36px!important;flex-basis:36px!important}
  .hero-image{height:112vw!important;min-height:360px!important;max-height:560px!important}
  .collection-photo{aspect-ratio:1.28/1!important}
  .story-image{aspect-ratio:4/5!important;max-height:none!important}
@@ -124,7 +122,6 @@
   #nav{grid-area:nav!important;position:static!important;transform:none!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(15px,2.2vw,25px)!important;max-width:none!important;margin:0!important;padding:0 0 5px!important;white-space:normal!important}
   #nav a{font-size:12px!important;padding:7px 0!important}
   .language-control{grid-area:language!important;margin:0!important}
-  #themeToggle{grid-area:theme!important;margin:0!important}
   #menuBtn{display:none!important}
 }
 @media(max-width:760px){
@@ -138,7 +135,6 @@
   .language-control{min-width:0!important;width:82px!important;flex:0 0 82px!important;margin:0!important;gap:2px!important}
   .language-control label{font-size:7px!important;letter-spacing:.12em!important}
   #language{width:82px!important;min-width:82px!important;flex-basis:82px!important;height:32px!important;padding:5px 5px!important;font-size:11px!important}
-  #themeToggle{width:33px!important;height:33px!important;flex:0 0 33px!important;margin:0!important;font-size:15px!important}
   #nav{position:absolute!important;top:100%!important;left:0!important;right:0!important;transform:none!important;max-width:none!important;margin:0!important;white-space:normal!important}
 }
 @media(max-width:360px){
@@ -147,7 +143,6 @@
   .brand-name b{font-size:13px!important}
   .brand-name small{font-size:5.8px!important;letter-spacing:.13em!important}
   .language-control,#language{width:76px!important;min-width:76px!important;flex-basis:76px!important}
-  #themeToggle{width:31px!important;height:31px!important;flex-basis:31px!important}
 }
 html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea,
 html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea{
