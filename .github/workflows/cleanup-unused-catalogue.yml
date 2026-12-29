@@ -1,6 +1,9 @@
 name: Cleanup unused catalogue files (one-time)
 on:
   workflow_dispatch:
+  push:
+    branches: [overhaul-catalogue-2026-12-29]
+    paths: [".github/workflows/cleanup-unused-catalogue.yml"]
 permissions:
   contents: write
 jobs:
