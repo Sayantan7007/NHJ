@@ -342,3 +342,6 @@ html[lang="bn"] p,html[lang="hi"] p{line-height:1.85!important}
 .rate-meta--clean .silver-rate-reference small{font-size:12px!important}.rate-meta--clean .silver-rate-reference b{white-space:nowrap!important}
 .rate-note{max-width:780px!important;font-size:11px!important;line-height:1.7!important}
 @media(max-width:760px){.story-grid--with-image .story-image{width:min(100%,480px)!important;max-width:480px!important;aspect-ratio:4/5!important}.rate-meta--clean{grid-template-columns:1fr!important;gap:14px!important}.rate-meta--clean .silver-rate-reference{grid-column:1!important;flex-wrap:wrap!important}}
+
+/* Modal close stays fixed while the dialog scrolls */
+.modal>.close{position:absolute!important;right:18px!important;top:18px!important;z-index:5!important;box-shadow:0 4px 18px rgba(0,0,0,.25)!important}
