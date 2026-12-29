@@ -1,0 +1,27 @@
+name: Unzip unique gallery images (one-time)
+on:
+  workflow_dispatch:
+  push:
+    branches: [unique-gallery-2026-12-29]
+    paths: [".github/workflows/unzip-gallery.yml"]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: unique-gallery-2026-12-29
+      - name: Extract gallery images
+        run: |
+          unzip -o unique-gallery.zip -d src/public/images/catalog/
+          rm -f unique-gallery.zip
+          ls src/public/images/catalog/*-g*.webp | wc -l
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: 204 unique gallery design images replacing crops"
+          git push origin HEAD:unique-gallery-2026-12-29
