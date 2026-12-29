@@ -1,3 +1,4 @@
+# rerun with stronger ivory grade
 name: Make 10-image galleries (one-time)
 on:
   workflow_dispatch:
