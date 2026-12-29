@@ -1,11 +1,11 @@
 const SOURCE_URL="https://www.anandabazar.com/business/today-gold-price-in-kolkata";
 const READER_URL="https://r.jina.ai/http://www.anandabazar.com/business/today-gold-price-in-kolkata";
-const FALLBACK={rate:120250,date:"2026-12-27"};
+export const FALLBACK={rate:119500,date:"2026-12-29"};
 const MONTHS={"জানুয়ারি":"01","ফেব্রুয়ারি":"02","মার্চ":"03","এপ্রিল":"04","মে":"05","জুন":"06","জুলাই":"07","আগস্ট":"08","সেপ্টেম্বর":"09","অক্টোবর":"10","নভেম্বর":"11","ডিসেম্বর":"12"};
 function latinDigits(value){return String(value).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d)));}
 function istDate(value){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(value).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
 function dateParts(day,month,year){return year+"-"+MONTHS[month]+"-"+String(day).padStart(2,"0");}
-function extractHtmlRate(html){
+export function extractHtmlRate(html){
  const text=latinDigits(html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," "));
  const d=text.match(/(\d{1,2})\s+(জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)\s*,?\s*(\d{4})\s+কলকাতায় প্রতি গ্রাম/);
  if(!d)throw new Error("ABP publication date not found");
@@ -15,7 +15,7 @@ function extractHtmlRate(html){
  const amounts=[...segment.matchAll(/₹\s*([\d,]+)/g)].map(m=>Number(m[1].replace(/,/g,""))).filter(n=>Number.isFinite(n)&&n>=10000&&n<=1000000);
  const rate=amounts.sort((a,b)=>b-a)[0];if(!rate)throw new Error("ABP 10-gram rate not found");return {rate,date};
 }
-function extractReaderRate(markdown){
+export function extractReaderRate(markdown){
  const text=latinDigits(markdown);
  const m=text.match(/(\d{1,2})\s+(জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)\s*,?\s*(\d{4})\s+কলকাতায় প্রতি গ্রাম হলমার্ক সোনার গ[য়হ]না দাম\s*([\d,]+)\s*টাকা/);
  if(!m)throw new Error("ABP 916/22K lead rate not found");
