@@ -10,7 +10,7 @@ This export is a source handover, not a new production deployment.
 ## Exact source snapshot
 - Repository: https://github.com/Sayantan7007/NHJ
 - Export branch: `handover-export-2026-12-29`
-- Export branch head at final package creation: `3d4fe3bc8d6339e70981caf440887d1c1fcf02c4`
+- Export branch snapshot: latest `handover-export-2026-12-29` branch head (see GitHub branch for exact SHA)
 - Parent/main snapshot: `2307c2ee99aea3bb50a65015f350c70aa4db02e8`
 - The production commit in the uploaded 25-Dec handover is `6100b1162fefcfd9012bdcf26aec778222234d9d`; reconcile the mismatch before future deployment.
 
